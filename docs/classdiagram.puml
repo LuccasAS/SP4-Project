@@ -1,0 +1,355 @@
+@startuml
+!pragma layout smetana
+
+class Main {
+  + {static} void main(String[] args)
+  + void start(Stage stage)
+}
+
+class SnakeGame {
+  - SceneManager sceneManager
+  - TriviaService triviaService
+  - WordService wordService
+  - UserRepository playerRepository
+  - HighScoreRepository highscoreRepository
+  - User currentPlayer
+  - GameMode currentGame
+  + SnakeGame(Stage stage)
+  + void showStartMenu()
+  + void login(String name)
+  + void showGameModeMenu()
+  + void startGame(GameModeType type, Difficulty difficulty, Category category)
+  + void endGame()
+  + void showHighscores()
+}
+
+
+class SceneManager {
+  - Stage stage
+  - View currentView
+  + SceneManager(Stage stage)
+  + void show(View view)
+}
+
+abstract class View {
+  - SnakeGame game
+  + View(SnakeGame game)
+  + {abstract} Scene createScene()
+}
+
+class StartMenuView {
+  - TextField nameField
+  + Scene createScene()
+}
+
+class GameModeView {
+  - ComboBox<Difficulty> difficultyBox
+  - ComboBox<Category> categoryBox
+  + Scene createScene()
+}
+
+class GameView {
+  - Label scoreLabel
+  - Label wordLabel
+  - GameLoop gameLoop
+  - GameMode gameMode
+  + Scene createScene()
+  + void draw()
+  - void handleKey(KeyEvent event)
+  - void showQuestion(Question question)
+}
+
+class QuestionDialog {
+  - Question question
+  + QuestionDialog(Question question)
+  + String showAndWait()
+}
+
+class GameOverView {
+  - int score
+  + Scene createScene()
+}
+
+class HighscoreView {
+  - TableView<HighScore> table
+  - ArrayList<HighScore> highscores
+  + Scene createScene()
+}
+
+class QuestionManagementView {
+  + Scene createScene()
+}
+
+class GameLoop {
+  - GameMode gameMode
+  - GameView view
+  - long lastTick
+  - long tickInterval
+  + void handle(long now)
+}
+
+abstract class GameMode {
+  - Board board
+  - Snake snake
+  - int score
+  - Difficulty difficulty
+  - boolean gameOver
+  + void tick()
+  + void changeDirection(Direction direction)
+  + {abstract} void onItemEaten(Item item)
+  + {abstract} void spawnItems()
+  + {abstract} GameModeType getType()
+}
+
+class QuizMode {
+  - TriviaService triviaService
+  - Category category
+  - QuestionManagementService questionManagementService
+  - ArrayList<Question> questions
+  - Question pendingQuestion
+  + void onItemEaten(Item item)
+  + void spawnItems()
+  + void answer(String answer)
+}
+
+class WordMode {
+  - WordService wordService
+  - WordManagementService wordManagementService
+  - Word targetWord
+  + void onItemEaten(Item item)
+  + void spawnItems()
+}
+
+class Board {
+  - int width
+  - int height
+  - Cell[][] cells
+  - ArrayList<Item> items
+  + Board(int width, int height)
+  + Cell getCell(int x, int y)
+  + Cell randomFreeCell(Snake snake)
+  + Item itemAt(Cell cell)
+  + void addItem(Item item)
+  + void removeItem(Item item)
+  + boolean isInside(int x, int y)
+}
+
+class Cell {
+  - int x
+  - int y
+}
+
+class Snake {
+  - ArrayList<Segment> segments
+  - Direction direction
+  - int pendingGrowth
+  + void move(Cell next)
+  + void grow()
+  + void shrink()
+  + Segment getHead()
+  + boolean collidesWithSelf()
+  + int getLength()
+  + void setDirection(Direction direction)
+}
+
+class Segment {
+  - Cell cell
+  + void setCell(Cell cell)
+}
+
+enum Direction {
+  UP
+  DOWN
+  LEFT
+  RIGHT
+}
+
+abstract class Item {
+  - Cell cell
+}
+
+class Fruit
+
+class Letter {
+  - char letter
+}
+
+abstract class Question {
+  - String text
+  - String correctAnswer
+  - Category category
+  - Difficulty difficulty
+  + boolean isCorrect(String answer)
+  + {abstract} ArrayList<String> getOptions()
+}
+
+class MultipleChoiceQuestion {
+  - ArrayList<String> options
+  + ArrayList<String> getOptions()
+}
+
+class TrueFalseQuestion {
+  + ArrayList<String> getOptions()
+}
+
+class Category {
+  - int id
+  - String name
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  + String getApiValue()
+  + int getWordLength()
+}
+
+class Word {
+  - String text
+  - int progress
+  + Word(String text)
+  + char nextLetter()
+  + boolean tryLetter(char letter)
+  + boolean isComplete()
+}
+
+class QuestionManagementService {
+- QuestionRepository questionRepository
+- User user
++ addQuestionList()
+}
+
+class WordManagementService {
+- WordRepository wordRepository
+- User user
++ addWordList()
+}
+
+class TriviaService {
+  - {static} String BASE_URL
+  - HttpService http
+  - String sessionToken
+  + ArrayList<Question> fetchQuestions(int amount, Category category, Difficulty difficulty)
+  + ArrayList<Category> fetchCategories()
+  - Question parseQuestion(String json)
+}
+
+class WordService {
+  - {static} String BASE_URL
+  - HttpService http
+  + Word fetchWord(Difficulty difficulty)
+}
+
+class QuestionRepository {
+- SQLConnection connection
+}
+
+class WordRepository {
+- SQLConnection connection
+}
+
+class UserRepository {
+  - SQLConnection connection
+  + User findOrCreate(String name)
+}
+
+class HighScoreRepository {
+  - SQLConnection connection
+  + void save(HighScore highScore)
+  + ArrayList<HighScore> getTop(GameModeType type, int limit)
+}
+
+class User {
+  - int id
+  - String name
+  - boolean isTeacher
+}
+
+class HighScore {
+  - User user
+  - int score
+  - GameModeType mode
+  - LocalDateTime date
+}
+
+enum GameModeType {
+  QUIZ
+  WORD
+}
+
+package util {
+  class SQLConnection {
+    - String url
+    + Connection getConnection()
+  }
+
+  class HttpService {
+    - HttpClient client
+    + String get(String url)
+  }
+}
+
+
+Main *-- "1" SnakeGame : has-a
+
+SnakeGame *-- "1" SceneManager : has-a
+SnakeGame *-- "1" TriviaService : has-a
+SnakeGame *-- "1" WordService : has-a
+SnakeGame *-- "1" UserRepository : has-a
+SnakeGame *-- "1" HighScoreRepository : has-a
+SnakeGame *-- "0..1" User : has-a
+SnakeGame *-- "0..1" GameMode : has-a
+
+SceneManager *-- "0..1" View : has-a
+View <|-- StartMenuView : is-a
+View <|-- GameModeView : is-a
+View <|-- GameView : is-a
+View <|-- GameOverView : is-a
+View <|-- HighscoreView : is-a
+View <|-- QuestionManagementView : is-a
+
+GameView *-- "1" GameLoop : has-a
+GameView *-- "0..1" QuestionDialog : has-a
+GameLoop *-- "1" GameMode : has-a
+HighscoreView *-- "*" HighScore : has-a
+
+GameMode <|-- QuizMode : is-a
+GameMode <|-- WordMode : is-a
+GameMode *-- "1" Board : has-a
+GameMode *-- "1" Snake : has-a
+GameMode *-- "1" Difficulty : has-a
+
+Board *-- "*" Cell : has-a
+Board *-- "*" Item : has-a
+Snake *-- "1..*" Segment : has-a
+Snake *-- "1" Direction : has-a
+Segment *-- "1" Cell : has-a
+Item *-- "1" Cell : has-a
+Item <|-- Fruit : is-a
+Item <|-- Letter : is-a
+
+QuizMode *-- "1" TriviaService : has-a
+QuizMode *-- "1" QuestionManagementService : has-a
+QuizMode *-- "*" Question : has-a
+Question <|-- MultipleChoiceQuestion : is-a
+Question <|-- TrueFalseQuestion : is-a
+Question *-- "1" Category : has-a
+Question *-- "1" Difficulty : has-a
+
+WordMode *-- "1" WordService : has-a
+WordMode *-- "1" WordManagementService : has-a
+WordMode *-- "1" Word : has-a
+
+TriviaService *-- "1" HttpService : has-a
+WordService *-- "1" HttpService : has-a
+
+QuestionManagementService *-- "1" QuestionRepository : has-a
+WordManagementService *-- "1" WordRepository : has-a
+
+UserRepository *-- "1" SQLConnection : has-a
+HighScoreRepository *-- "1" SQLConnection : has-a
+HighScore *-- "1" User : has-a
+HighScore *-- "1" GameModeType : has-a
+
+@enduml

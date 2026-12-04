@@ -1,0 +1,60 @@
+@startuml
+!pragma layout smetana
+hide circle
+skinparam classAttributeIconSize 0
+
+SnakeGame *-left- "1" UI : has-a
+SnakeGame *-right- "1..*" Player : has-a
+SnakeGame *-down- "2" GameMode : has-a
+
+GameMode *-right- "1" Leaderboard : has-a
+Leaderboard *-right- "*" Highscore : has-a
+Highscore *-up- "1" Player : has-a
+
+GameMode <|-down- QuizMode : is - a
+GameMode *-down- "1" Board : has-a
+GameMode <|-down- WordMode : is - a
+
+Board *-down- "1" Snake : has-a
+Board *-down- "*" Cell : has-a
+Board *-down- "*" Item : has-a
+Snake *-down- "1..*" Segment : has-a
+Segment *-- "1" Cell : has-a
+Item *-- "1" Cell : has-a
+
+Item <|-down- Fruit : is - a
+Item <|-down- Letter : is - a
+
+QuizMode *-down- "*" Question : has-a
+Fruit *-left- "1" Question : has-a
+Question <|-down- MultipleChoiceQuestion : is - a
+Question <|-down- TrueFalseQuestion : is - a
+MultipleChoiceQuestion *-down- "2..*" AnswerOption : has-a
+
+WordMode *-down- "*" Word : has-a
+
+Question *-down- "1" Category : has-a
+Question *-down- "1" Difficulty : has-a
+Word *-down- "1" Category : has-a
+Word *-down- "1" Difficulty : has-a
+
+UI *-down- "5" Screen : has-a
+
+Screen <|-down- StartMenu : is - a
+Screen <|-down- GameModeMenu : is - a
+Screen <|-down- GameScreen : is - a
+Screen <|-down- GameOverScreen : is - a
+Screen <|-down- HighscoreScreen : is - a
+Screen <|- TeacherScreen : is - a
+
+GameScreen *-down- "1" ScoreDisplay : has-a
+GameScreen *-down- "0..1" QuestionPopup : has-a
+GameScreen *-down- "0..1" WordDisplay : has-a
+
+GameModeMenu *-- "2" GameMode : has-a
+GameScreen *-- "1" Board : has-a
+QuestionPopup *-- "1" Question : has-a
+WordDisplay *-- "1" Word : has-a
+HighscoreScreen *-- "2" Leaderboard : has-a
+
+@enduml
