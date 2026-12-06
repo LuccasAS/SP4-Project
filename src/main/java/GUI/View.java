@@ -1,0 +1,57 @@
+package GUI;
+
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+public abstract class View {
+
+    public abstract Scene buildScene();
+    //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
+
+
+    private Button createCustomButton(String text, double height, double width, Background background, Font font){
+        Button button = new Button(text);
+        button.setBackground(background);
+        button.setPrefSize(width, height);
+        button.setFont(font);
+        return button;
+    }
+
+    private Background createButtonBackground(String path){
+        FileInputStream input = null;
+        try {
+            input = new FileInputStream(path);
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
+
+        Background bg = new Background(new BackgroundFill(Color.BISQUE,
+                CornerRadii.EMPTY,
+                Insets.EMPTY));
+
+        if (input != null) {
+            Image i = new Image(input);
+            BackgroundSize size = new BackgroundSize(330, 160, false, false, true, false);
+            BackgroundImage bgi = new BackgroundImage(i, BackgroundRepeat.NO_REPEAT,
+                    BackgroundRepeat.NO_REPEAT,
+                    BackgroundPosition.DEFAULT,
+                    size);
+            bg = new Background(bgi);
+        }
+
+        return bg;
+    }
+
+    public Font loadCustomFont(double size){
+        return Font.loadFont(getClass().getResourceAsStream(
+                "/src/main/resources/fonts/pixelFont.ttf"), size);
+    }
+}
