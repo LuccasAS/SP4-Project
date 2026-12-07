@@ -5,7 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class SceneManager extends Application {
-    static final String GAME_NAME = "QUIZZICAL SNAKES";
+    public static final String GAME_NAME = "QUIZZICAL SNAKES";
 
     Scene currentScene;
 

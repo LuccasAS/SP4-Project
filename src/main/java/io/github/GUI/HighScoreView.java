@@ -1,4 +1,11 @@
 package io.github.GUI;
 
-public class HighScoreView {
+import javafx.scene.Scene;
+
+public class HighScoreView extends View {
+
+    @Override
+    public Scene createScene() {
+        return super.createScene();
+    }
 }

@@ -1,4 +1,11 @@
 package io.github.GUI;
 
-public class GameOverView {
+import javafx.scene.Scene;
+
+public class GameOverView extends View {
+
+    @Override
+    public Scene createScene() {
+        return super.createScene();
+    }
 }

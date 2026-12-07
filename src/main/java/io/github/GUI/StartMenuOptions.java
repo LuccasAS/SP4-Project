@@ -1,6 +1,8 @@
 package io.github.GUI;
 
 public enum StartMenuOptions {
+    //todo: add runnables to enum options
+
     STARTGAME ("Start Game"),
     HOSTGAME ("Host Game"),
     LOGIN ("Log In"),
@@ -17,4 +19,5 @@ public enum StartMenuOptions {
     public String getText() {
         return text;
     }
+
 }

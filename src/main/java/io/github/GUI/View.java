@@ -12,6 +12,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public abstract class View {
+    public static final String BUTTON_PICTURE_GENERAL = "/src/main/resources/buttons/placeholder.png";
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
