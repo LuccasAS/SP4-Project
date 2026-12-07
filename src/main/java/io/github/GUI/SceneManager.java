@@ -1,4 +1,4 @@
-package GUI;
+package io.github.GUI;
 
 import javafx.application.Application;
 import javafx.scene.Scene;

@@ -1,4 +1,4 @@
-package GUI;
+package io.github.GUI;
 
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -13,11 +13,11 @@ import java.io.FileNotFoundException;
 
 public abstract class View {
 
-    public abstract Scene buildScene();
+    //public abstract Scene buildScene();
     //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
 
 
-    private Button createCustomButton(String text, double height, double width, Background background, Font font){
+    public Button createCustomButton(String text, double height, double width, Background background, Font font){
         Button button = new Button(text);
         button.setBackground(background);
         button.setPrefSize(width, height);
@@ -25,7 +25,7 @@ public abstract class View {
         return button;
     }
 
-    private Background createButtonBackground(String path){
+    public Background createButtonBackground(String path){
         FileInputStream input = null;
         try {
             input = new FileInputStream(path);
