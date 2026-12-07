@@ -5,17 +5,23 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class SceneManager extends Application {
+    static final String GAME_NAME = "QUIZZICAL SNAKES";
+
     Scene currentScene;
 
     public SceneManager() {
     }
 
-    //setCurrentScene
+    public void setCurrentScene(Scene scene){
+        currentScene = scene;
+    }
 
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage window) throws Exception {
 
-
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+        window.show();
 
     }
 }

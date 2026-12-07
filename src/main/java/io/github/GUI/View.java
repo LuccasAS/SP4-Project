@@ -13,7 +13,11 @@ import java.io.FileNotFoundException;
 
 public abstract class View {
 
-    //public abstract Scene buildScene();
+    //overskrives i alle udvidende klasser
+    public Scene createScene(){
+        StackPane layout = new StackPane();
+        return new Scene(layout);
+    }
     //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
 
 
