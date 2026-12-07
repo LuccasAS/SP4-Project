@@ -10,9 +10,10 @@ import javafx.scene.text.Font;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.lang.reflect.InvocationTargetException;
 
 public abstract class View {
-    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/buttons/button test 2.png";
+    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/buttons/button1.png";
     public static final double SCENE_WIDTH = 1920;
     public static final double SCENE_HEIGHT = 1080;
 
@@ -58,7 +59,13 @@ public abstract class View {
     }
 
     public Font loadCustomFont(double size){
-        //return Font.loadFont(getClass().getResourceAsStream("src/main/resources/fonts/pixelFont.ttf"), size);
+        /*Font font;
+        try {
+            font = Font.loadFont(getClass().getResourceAsStream("/Users/schwartznaya/IdeaProjects/SP4-Project/src/main/resources/fonts/pixelFont.ttf"), size);
+        } catch (RuntimeException e){
+            System.out.println(e.getMessage());
+            font = new Font("Times New Roman", size);
+        }*/
         return new Font("Times New Roman", size);
     }
 }
