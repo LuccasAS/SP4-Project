@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
@@ -27,31 +28,30 @@ public class StartMenuView extends View{
         Label title = new Label(GAME_NAME);
         title.setFont(font);
 
-        //todo: fix, must be an easier way
-        ArrayList<String> optionsText = new ArrayList<>();
-        for (StartMenuOptions s : StartMenuOptions.values()){
-            optionsText.add(s.getText());
-        }
-
         List<Button> buttons = new ArrayList<>();
-        for (String s : optionsText){
-            Button b = createCustomButton(s, BUTTON_HEIGHT, BUTTON_WIDTH,
+        for (StartMenuOptions s : StartMenuOptions.values()){
+            Button b = createCustomButton(s.getText(), BUTTON_HEIGHT, BUTTON_WIDTH,
                     createButtonBackground(BUTTON_PICTURE_GENERAL),
                     font);
             buttons.add(b);
         }
+        buttons.get(0).setOnAction(e-> System.out.println("Button clicked"));
 
         //buttons layout center
         VBox centerLayout = new VBox(10);
         centerLayout.getChildren().addAll(buttons);
         centerLayout.setAlignment(Pos.BASELINE_CENTER);
 
+        //title Layout
+        HBox topLayout = new HBox(title);
+        topLayout.setAlignment(Pos.BASELINE_CENTER);
+
         //main layout
         BorderPane mainLayout = new BorderPane();
         mainLayout.setCenter(centerLayout);
-        mainLayout.setTop(title);
+        mainLayout.setTop(topLayout);
 
 
-        return new Scene(mainLayout);
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 }

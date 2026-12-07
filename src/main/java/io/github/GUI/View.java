@@ -12,12 +12,14 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public abstract class View {
-    public static final String BUTTON_PICTURE_GENERAL = "/src/main/resources/buttons/placeholder.png";
+    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/buttons/button test 2.png";
+    public static final double SCENE_WIDTH = 1920;
+    public static final double SCENE_HEIGHT = 1080;
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
         StackPane layout = new StackPane();
-        return new Scene(layout);
+        return new Scene(layout, SCENE_WIDTH, SCENE_HEIGHT);
     }
     //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
 
@@ -56,7 +58,7 @@ public abstract class View {
     }
 
     public Font loadCustomFont(double size){
-        return Font.loadFont(getClass().getResourceAsStream(
-                "/src/main/resources/fonts/pixelFont.ttf"), size);
+        //return Font.loadFont(getClass().getResourceAsStream("src/main/resources/fonts/pixelFont.ttf"), size);
+        return new Font("Times New Roman", size);
     }
 }
