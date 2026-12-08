@@ -13,7 +13,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public abstract class View {
-    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1.png";
+    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1pressed.png";
     public static final double SCENE_WIDTH = 1920;
     public static final double SCENE_HEIGHT = 1080;
     public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));

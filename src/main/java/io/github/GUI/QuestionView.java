@@ -8,6 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ public class QuestionView extends View{
 
     //displays pop-up window for question
     public static void display (String title, String category ,String question, List<String> allAnswers){
-        Stage window = new Stage();
+        Stage window = new Stage(StageStyle.UNDECORATED);
 
         //vindue skal håndteres før man kan gå tilbage til forrige vindue
         window.initModality(Modality.APPLICATION_MODAL);
@@ -26,20 +27,21 @@ public class QuestionView extends View{
         window.setTitle(title);
         window.setMinWidth(250);
 
-        Font font = loadCustomFont(24);
+        Font titleFont = loadCustomFont(24);
+        Font textFont = loadCustomFont(16);
 
         Label categoryText = new Label(category);
-        categoryText.setFont(font);
+        categoryText.setFont(textFont);
 
         Label questionText = new Label(question);
-        questionText.setFont(font);
+        questionText.setFont(titleFont);
 
         List<Button> buttons = new ArrayList<>();
 
         for (String answer : allAnswers) {
             Button a = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
                     createButtonBackground(BUTTON_PICTURE_GENERAL),
-                    font);
+                    textFont);
             buttons.add(a);
         }
 
@@ -49,6 +51,7 @@ public class QuestionView extends View{
             layout.getChildren().add(b);
         }
         layout.setAlignment(Pos.CENTER);
+        layout.setBackground(BACKGROUND);
 
         Scene scene = new Scene(layout);
 

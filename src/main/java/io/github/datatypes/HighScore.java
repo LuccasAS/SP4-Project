@@ -3,7 +3,7 @@ package io.github.datatypes;
 import java.time.LocalDateTime;
 
 public class HighScore {
-    private final User user;
+    /*private final User user;
     private final int score;
     private final GameModeType mode;
     private final LocalDateTime date;
@@ -34,5 +34,5 @@ public class HighScore {
     @Override
     public String toString(){
         return user.getUsername() + " - " + score + "  " + date;
-    }
+    }*/
 }

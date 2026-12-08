@@ -4,6 +4,8 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
+
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
     View startMenuView = new MenuView();
@@ -21,7 +23,12 @@ public class SceneManager extends Application {
     @Override
     public void start(Stage window) throws Exception {
         //test
-        setCurrentScene(gameOverView.createScene());
+        //setCurrentScene(startMenuView.createScene());
+        ArrayList<String> test = new ArrayList<>();
+        test.add("bshfgdsjka");
+        test.add("sjhdgjh");
+        test.add("another one?");
+        QuestionView.display("BHFBDH", "Bo", "JSDGKAS", test);
 
         window.setScene(currentScene);
         window.setTitle(GAME_NAME);
