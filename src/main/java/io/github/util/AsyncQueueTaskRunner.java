@@ -4,13 +4,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public abstract class AsyncQueueTaskRunner {
     private final static AtomicInteger THREAD_COUNTER = new AtomicInteger(0);
     private final int disableTimeout;
-    private final AtomicBoolean disabled = new AtomicBoolean(false);
 
     private ExecutorService executorService;
 
@@ -21,7 +19,7 @@ public abstract class AsyncQueueTaskRunner {
     }
 
     public void shutdown() {
-        if (!disabled.compareAndSet(false, true)) {
+        if (executorService.isShutdown()) {
             return;
         }
         executorService.shutdown();
@@ -30,7 +28,6 @@ public abstract class AsyncQueueTaskRunner {
             if (!executorService.isTerminated()) {
                 executorService.shutdownNow();
             }
-            disabled.set(true);
         } catch (InterruptedException e) {
             e.printStackTrace();
             Thread.currentThread().interrupt();

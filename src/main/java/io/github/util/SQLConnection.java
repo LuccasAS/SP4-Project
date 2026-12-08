@@ -89,6 +89,26 @@ public class SQLConnection {
         }
     }
 
+    public int insert(String sqlString, Object... args) {
+        Connection con = this.getConnection();
+        PreparedStatement statement = null;
+        ResultSet keys = null;
+        try {
+            statement = con.prepareStatement(sqlString, Statement.RETURN_GENERATED_KEYS);
+            setArgs(statement, args);
+            statement.executeUpdate();
+            keys = statement.getGeneratedKeys();
+            if (keys.next()) {
+                return keys.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            closeAll(statement, keys, con);
+        }
+        return -1;
+    }
+
     public void query(String sqlString, RowCallbackHandler rowCallbackHandler, Object... args) {
         Connection con = this.getConnection();
         PreparedStatement statement = null;
