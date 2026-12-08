@@ -1,6 +1,5 @@
 package io.github.GUI;
 
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -14,7 +13,7 @@ import java.util.List;
 import static io.github.GUI.SceneManager.GAME_NAME;
 
 
-public class StartMenuView extends View{
+public class MenuView extends View{
     private static final int BUTTON_HEIGHT = 160;
     private static final int BUTTON_WIDTH = 330;
 

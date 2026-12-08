@@ -6,13 +6,13 @@ import javafx.stage.Stage;
 
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
-    View startMenu = new StartMenuView();
-    Scene currentScene;
+    View startMenu = new MenuView();
+    public static Scene currentScene;
 
     public SceneManager() {
     }
 
-    public void setCurrentScene(Scene scene){
+    public static void setCurrentScene(Scene scene){
         currentScene = scene;
     }
 

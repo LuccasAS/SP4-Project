@@ -26,7 +26,7 @@ public abstract class View {
     //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
 
 
-    public Button createCustomButton(String text, double height, double width, Background background, Font font){
+    public static Button createCustomButton(String text, double height, double width, Background background, Font font){
         Button button = new Button(text);
         button.setBackground(background);
         button.setPrefSize(width, height);
@@ -34,7 +34,7 @@ public abstract class View {
         return button;
     }
 
-    public Background createButtonBackground(String path){
+    public static Background createButtonBackground(String path){
         FileInputStream input = null;
         try {
             input = new FileInputStream(path);
@@ -59,8 +59,8 @@ public abstract class View {
         return bg;
     }
 
-    public Font loadCustomFont(double size){
-        return Font.loadFont(getClass().getResourceAsStream("/fonts/pixelFont.ttf"), size);
+    public static Font loadCustomFont(double size){
+        return Font.loadFont(View.class.getResourceAsStream("/fonts/pixelFont.ttf"), size);
 
         //return new Font("Times New Roman", size);
     }

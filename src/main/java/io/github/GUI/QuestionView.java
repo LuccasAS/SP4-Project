@@ -15,7 +15,7 @@ import java.util.List;
 public class QuestionView extends View{
 
     //displays pop-up window for question
-    public void display (String title, String category ,String question, List<String> allAnswers){
+    public static void display (String title, String category ,String question, List<String> allAnswers){
         Stage window = new Stage();
 
         //vindue skal håndteres før man kan gå tilbage til forrige vindue
