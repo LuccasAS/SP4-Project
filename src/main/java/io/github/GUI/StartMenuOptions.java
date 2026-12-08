@@ -4,7 +4,7 @@ public enum StartMenuOptions {
     //todo: add runnables to enum options
 
     STARTGAME ("Start Game"),
-    //HOSTGAME ("Host Game"),
+    HOSTGAME ("Host Game"),
     LOGIN ("Log In"),
     EXIT ("Exit");
 

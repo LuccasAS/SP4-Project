@@ -10,9 +10,9 @@ import javafx.scene.text.Font;
 
 public class HighScoreView extends View {
     TableView<HighScore> quizTable;
-
     private Scene highScoreScene;
 
+    //todo: finish with tableview
     @Override
     public Scene createScene() {
 
