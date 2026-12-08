@@ -4,6 +4,7 @@ import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -12,10 +13,11 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public abstract class View {
-    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/buttons/button1.png";
+    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1.png";
     public static final double SCENE_WIDTH = 1920;
     public static final double SCENE_HEIGHT = 1080;
     public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
+    public static final Background BUTTONBACKGROUND = createButtonBackground(BUTTON_PICTURE_GENERAL);
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
@@ -62,5 +64,17 @@ public abstract class View {
         return Font.loadFont(View.class.getResourceAsStream("/fonts/pixelFont.ttf"), size);
 
         //return new Font("Times New Roman", size);
+    }
+
+    public static ImageView createImageView(String path){
+        FileInputStream input = null;
+        try {
+            input = new FileInputStream(path);
+        } catch (FileNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
+        Image i = new Image(input);
+        ImageView iw = new ImageView(i);
+        return iw;
     }
 }
