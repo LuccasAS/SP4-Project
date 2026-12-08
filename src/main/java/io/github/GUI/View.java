@@ -10,13 +10,12 @@ import javafx.scene.text.Font;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.lang.reflect.InvocationTargetException;
 
 public abstract class View {
     public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/buttons/button1.png";
     public static final double SCENE_WIDTH = 1920;
     public static final double SCENE_HEIGHT = 1080;
-    public static final Background BACKGROUND_COLOR = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
+    public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){

@@ -6,7 +6,9 @@ import javafx.stage.Stage;
 
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
-    View startMenu = new MenuView();
+    View startMenuView = new MenuView();
+    View highScoreView = new HighScoreView();
+    View gameOverView = new GameOverView();
     public static Scene currentScene;
 
     public SceneManager() {
@@ -18,7 +20,7 @@ public class SceneManager extends Application {
 
     @Override
     public void start(Stage window) throws Exception {
-        setCurrentScene(startMenu.createScene());
+        setCurrentScene(startMenuView.createScene());
 
         window.setScene(currentScene);
         window.setTitle(GAME_NAME);

@@ -17,12 +17,14 @@ public class MenuView extends View{
     private static final int BUTTON_HEIGHT = 160;
     private static final int BUTTON_WIDTH = 330;
 
+    private Scene mainMenuScene;
+
 
     @Override
     public Scene createScene() {
         // todo: create buttons for main menu items, title label, username label, right column if teacher?
         // todo: pull from enum
-        Font font = loadCustomFont(42);
+        Font font = loadCustomFont(52);
         Label title = new Label(GAME_NAME);
         title.setFont(font);
 
@@ -47,9 +49,10 @@ public class MenuView extends View{
         BorderPane mainLayout = new BorderPane();
         mainLayout.setCenter(centerLayout);
         mainLayout.setTop(topLayout);
-        mainLayout.setBackground(BACKGROUND_COLOR);
+        mainLayout.setBackground(BACKGROUND);
 
 
-        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
+        mainMenuScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
+        return mainMenuScene;
     }
 }
