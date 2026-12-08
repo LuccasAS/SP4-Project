@@ -20,7 +20,8 @@ public class SceneManager extends Application {
 
     @Override
     public void start(Stage window) throws Exception {
-        setCurrentScene(startMenuView.createScene());
+        //test
+        setCurrentScene(gameOverView.createScene());
 
         window.setScene(currentScene);
         window.setTitle(GAME_NAME);

@@ -33,6 +33,6 @@ public class HighScore {
 
     @Override
     public String toString(){
-        return user.getName() + " - " + score + "  " + date;
+        return user.getUsername() + " - " + score + "  " + date;
     }
 }

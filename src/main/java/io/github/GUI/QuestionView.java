@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuestionView extends View{
+    private static final double BUTTON_HEIGHT = 80;
+    private static final double BUTTON_WIDTH = 165;
 
     //displays pop-up window for question
     public static void display (String title, String category ,String question, List<String> allAnswers){
@@ -35,7 +37,7 @@ public class QuestionView extends View{
         List<Button> buttons = new ArrayList<>();
 
         for (String answer : allAnswers) {
-            Button a = createCustomButton(answer, 66, 230,
+            Button a = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
                     createButtonBackground(BUTTON_PICTURE_GENERAL),
                     font);
             buttons.add(a);

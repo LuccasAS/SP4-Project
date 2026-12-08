@@ -25,7 +25,7 @@ public class HighScoreView extends View {
 
         Button returnButton = createCustomButton("Return to Menu", 130, 300,
                 createButtonBackground(BUTTON_PICTURE_GENERAL), textFont);
-        returnButton.setOnAction(e->SceneManager.setCurrentScene());
+        //todo: set button action: return to startMenuView
 
         BorderPane mainLayout = new BorderPane();
         mainLayout.setLeft(quizTable);
@@ -33,7 +33,7 @@ public class HighScoreView extends View {
         mainLayout.setTop(title);
         mainLayout.setRight(returnButton);
 
-        highScoreScene = new Scene(mainLayout);
+        highScoreScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
         return highScoreScene;
     }
 

@@ -8,6 +8,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 
 public class GameOverView extends View {
+    private static final double BUTTON_HEIGHT = 80;
+    private static final double BUTTON_WIDTH = 165;
+
     Scene gameOverScene;
 
     @Override
@@ -15,9 +18,9 @@ public class GameOverView extends View {
         Font font = loadCustomFont(28);
         ImageView gameOverText = createImageView("src/main/resources/UIResources/game over.png");
 
-        Button returnButton = createCustomButton("Return", 80, 165,BUTTONBACKGROUND,font);
+        Button returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
         //buttons need action assignment
-        Button tryAgainButton = createCustomButton("Try Again", 80, 165,BUTTONBACKGROUND,font);
+        Button tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
 
 
         GridPane mainLayout = new GridPane();
