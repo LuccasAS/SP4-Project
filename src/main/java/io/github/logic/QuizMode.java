@@ -1,5 +1,7 @@
 package io.github.logic;
 
+import io.github.model.Question;
+
 import java.util.ArrayList;
 import java.util.Collections;
 

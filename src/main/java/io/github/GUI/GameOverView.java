@@ -22,6 +22,10 @@ public class GameOverView extends View {
         return returnButton;
     }
 
+    public Button getTryAgainButton() {
+        return tryAgainButton;
+    }
+
     @Override
     public Scene createScene() {
         Font font = loadCustomFont(28);

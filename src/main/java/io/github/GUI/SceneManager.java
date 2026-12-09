@@ -10,9 +10,9 @@ import java.util.List;
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
     StartMenuView startMenuView = new StartMenuView();
-    View highScoreView = new HighScoreView();
-    View gameOverView = new GameOverView();
-    View gameModeView = new GameModeView();
+    HighScoreView highScoreView = new HighScoreView();
+    GameOverView gameOverView = new GameOverView();
+    GameModeView gameModeView = new GameModeView();
     public static Scene currentScene;
 
     public SceneManager() {
@@ -51,14 +51,32 @@ public class SceneManager extends Application {
 
         List<Button> buttons = startMenuView.getButtons();
         buttons.get(0).setOnAction(e->{
-
+            //gamemode selection
         });
         buttons.get(1).setOnAction(e->{
-
+            //leaderboard
         });
         buttons.get(2).setOnAction(e->{
-
+            //show highscoreview
+        });
+        buttons.get(3).setOnAction(e->{
+            //close game
+            window.close();
         });
         window.show();
+    }
+
+    private void gameOverMenu(Stage window){
+        Scene scene = gameOverView.createScene();
+        setCurrentScene(scene);
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+
+        gameOverView.getReturnButton().setOnAction(e->{
+            startMenu(window);
+        });
+        gameOverView.getTryAgainButton().setOnAction(e->{
+            //run game again
+        });
     }
 }
