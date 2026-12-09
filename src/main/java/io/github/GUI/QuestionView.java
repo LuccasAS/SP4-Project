@@ -17,6 +17,17 @@ public class QuestionView extends View{
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
+    private static List<Button> answerButtons;
+    private static Font titleFont = loadCustomFont(24);
+    private static Font textFont = loadCustomFont(16);
+
+    public QuestionView() {
+    }
+
+    public static List<Button> getAnswerButtons() {
+        return answerButtons;
+    }
+
     //displays pop-up window for question
     public static void display (String title, String category ,String question, List<String> allAnswers){
         Stage window = new Stage(StageStyle.UNDECORATED);
@@ -27,27 +38,17 @@ public class QuestionView extends View{
         window.setTitle(title);
         window.setMinWidth(250);
 
-        Font titleFont = loadCustomFont(24);
-        Font textFont = loadCustomFont(16);
-
         Label categoryText = new Label(category);
         categoryText.setFont(textFont);
 
         Label questionText = new Label(question);
         questionText.setFont(titleFont);
 
-        List<Button> buttons = new ArrayList<>();
-
-        for (String answer : allAnswers) {
-            Button a = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
-                    createButtonBackground(BUTTON_PICTURE_GENERAL),
-                    textFont);
-            buttons.add(a);
-        }
+        answerButtons = createButtons(allAnswers);
 
         VBox layout = new VBox(10);
         layout.getChildren().addAll(categoryText, questionText);
-        for (Button b : buttons){
+        for (Button b : answerButtons){
             layout.getChildren().add(b);
         }
         layout.setAlignment(Pos.CENTER);
@@ -57,6 +58,19 @@ public class QuestionView extends View{
 
         window.setScene(scene);
         window.showAndWait(); //blokerer brugerinput før questionBox er lukket
+    }
+
+    private static List<Button> createButtons(List<String> allAnswers){
+        List<Button> answerButtons = new ArrayList<>();
+
+        for (String answer : allAnswers) {
+            Button a = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
+                    createButtonBackground(BUTTON_PICTURE_GENERAL),
+                    textFont);
+            answerButtons.add(a);
+        }
+
+        return answerButtons;
     }
 
 }

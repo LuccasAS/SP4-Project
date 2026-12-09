@@ -10,7 +10,18 @@ import javafx.scene.text.Font;
 
 public class HighScoreView extends View {
     TableView<HighScore> quizTable;
+    Button returnButton;
+    Font titleFont = loadCustomFont(52);
+    Font textFont = loadCustomFont(24);
     private Scene highScoreScene;
+
+    public HighScoreView() {
+
+    }
+
+    public Button getReturnButton() {
+        return returnButton;
+    }
 
     //todo: finish with tableview
     @Override
@@ -18,14 +29,11 @@ public class HighScoreView extends View {
 
         quizTable = new TableView<>();
 
-        Font titleFont = loadCustomFont(52);
-        Font textFont = loadCustomFont(24);
         Label title = new Label();
         title.setFont(titleFont);
 
-        Button returnButton = createCustomButton("Return to Menu", 130, 300,
+        returnButton = createCustomButton("Return to Menu", 130, 300,
                 createButtonBackground(BUTTON_PICTURE_GENERAL), textFont);
-        //todo: set button action: return to startMenuView
 
         BorderPane mainLayout = new BorderPane();
         mainLayout.setLeft(quizTable);
@@ -38,6 +46,7 @@ public class HighScoreView extends View {
     }
 
     public TableView<HighScore> createTableView(){
+        //todo: createTable view
         //creates columns for each datatype in highscores fetched from database along with titles for each column
         //adds all columns to table
         return quizTable;

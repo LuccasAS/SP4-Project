@@ -11,16 +11,25 @@ public class GameOverView extends View {
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
+    Button returnButton;
+    Button tryAgainButton;
     Scene gameOverScene;
+
+    public GameOverView() {
+    }
+
+    public Button getReturnButton() {
+        return returnButton;
+    }
 
     @Override
     public Scene createScene() {
         Font font = loadCustomFont(28);
         ImageView gameOverText = createImageView("src/main/resources/UIResources/game over.png");
 
-        Button returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
+        returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
         //buttons need action assignment
-        Button tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
+        tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
 
 
         GridPane mainLayout = new GridPane();
