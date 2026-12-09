@@ -25,6 +25,13 @@ public class SceneManager extends Application {
         currentScene = scene;
     }
 
+    public void setScene(Scene scene, Stage window){
+        setCurrentScene(scene);
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+        //window.setFullScreen(true);
+    }
+
     @Override
     public void start(Stage window) throws Exception {
         startMenu(window);
@@ -32,13 +39,12 @@ public class SceneManager extends Application {
 
     private void startMenu(Stage window) {
         Scene scene = startMenuView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
+        setScene(scene, window);
+
 
         List<Button> buttons = startMenuView.getButtons();
         buttons.get(0).setOnAction(e->{
-            //gamemode selection
+            gameModeMenu(window);
         });
         buttons.get(1).setOnAction(e->{
             highScoreMenu(window);
@@ -55,9 +61,7 @@ public class SceneManager extends Application {
 
     private void gameOverMenu(Stage window){
         Scene scene = gameOverView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
+        setScene(scene, window);
 
         gameOverView.getReturnButton().setOnAction(e->{
             startMenu(window);
@@ -69,9 +73,7 @@ public class SceneManager extends Application {
 
     private void highScoreMenu(Stage window){
         Scene scene = highScoreView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
+        setScene(scene, window);
 
         highScoreView.getReturnButton().setOnAction(e->{
             startMenu(window);
@@ -80,19 +82,20 @@ public class SceneManager extends Application {
 
     private void loginMenu(Stage window){
         Scene scene = logInView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
+        setScene(scene, window);
 
     }
 
     private void gameModeMenu(Stage window){
         Scene scene = gameModeView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
+        setScene(scene, window);
 
-
+        gameModeView.getReturnButton().setOnAction(e->{
+            startMenu(window);
+        });
+        gameModeView.getStartButton().setOnAction(e->{
+            //todo: starts game with selected settings
+        });
     }
 
 }
