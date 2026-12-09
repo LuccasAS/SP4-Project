@@ -1,11 +1,13 @@
 package io.github.GUI;
 
 import io.github.model.HighScore;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 
 public class HighScoreView extends View {
@@ -16,7 +18,6 @@ public class HighScoreView extends View {
     private Scene highScoreScene;
 
     public HighScoreView() {
-
     }
 
     public Button getReturnButton() {
@@ -29,17 +30,24 @@ public class HighScoreView extends View {
 
         quizTable = new TableView<>();
 
-        Label title = new Label();
+        Label title = new Label("LEADERBOARD");
         title.setFont(titleFont);
 
-        returnButton = createCustomButton("Return to Menu", 130, 300,
+        returnButton = createCustomButton("Return", 80, 165,
                 createButtonBackground(BUTTON_PICTURE_GENERAL), textFont);
 
+
+        //todo: arrange layout
         BorderPane mainLayout = new BorderPane();
-        mainLayout.setLeft(quizTable);
-        mainLayout.setBackground(BACKGROUND);
-        mainLayout.setTop(title);
-        mainLayout.setRight(returnButton);
+        GridPane centerLayout = new GridPane(10,10);
+        centerLayout.setBackground(BACKGROUND);
+
+        centerLayout.add(title , 1,0);
+        centerLayout.add(quizTable, 0, 1);
+        centerLayout.add(returnButton, 2, 1);
+        centerLayout.setAlignment(Pos.TOP_CENTER);
+
+        mainLayout.setCenter(centerLayout);
 
         highScoreScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
         return highScoreScene;

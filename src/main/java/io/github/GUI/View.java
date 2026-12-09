@@ -14,8 +14,8 @@ import java.io.FileNotFoundException;
 
 public abstract class View {
     public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1pressed.png";
-    public static final double SCENE_WIDTH = 1920;
-    public static final double SCENE_HEIGHT = 1080;
+    public static final double SCENE_WIDTH = 1820;
+    public static final double SCENE_HEIGHT = 980;
     public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
     public static final Background BUTTONBACKGROUND = createButtonBackground(BUTTON_PICTURE_GENERAL);
 
@@ -24,7 +24,7 @@ public abstract class View {
         StackPane layout = new StackPane();
         return new Scene(layout, SCENE_WIDTH, SCENE_HEIGHT);
     }
-    //return scene, abstract 4476444reeeuyhgfddrkjrejjhmdfg <- cat ass on keyboard
+
 
 
     public static Button createCustomButton(String text, double height, double width, Background background, Font font){
@@ -63,7 +63,6 @@ public abstract class View {
     public static Font loadCustomFont(double size){
         return Font.loadFont(View.class.getResourceAsStream("/fonts/pixelFont.ttf"), size);
 
-        //return new Font("Times New Roman", size);
     }
 
     public static ImageView createImageView(String path){

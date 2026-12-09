@@ -19,7 +19,7 @@ public class StartMenuView extends View{
     private static final int VBOX_SPACING = 10;
 
     private List<Button> buttons;
-    private Font font = loadCustomFont(52);
+    private Font font = loadCustomFont(48);
     private Scene mainMenuScene;
 
     public StartMenuView() {

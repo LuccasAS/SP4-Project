@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.Launcher;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -13,6 +14,8 @@ public class SceneManager extends Application {
     HighScoreView highScoreView = new HighScoreView();
     GameOverView gameOverView = new GameOverView();
     GameModeView gameModeView = new GameModeView();
+    LogInView logInView = new LogInView();
+    Launcher gameLauncher = new Launcher();
     public static Scene currentScene;
 
     public SceneManager() {
@@ -24,23 +27,7 @@ public class SceneManager extends Application {
 
     @Override
     public void start(Stage window) throws Exception {
-        //test
-        setCurrentScene(startMenuView.createScene());
-
-        //todo: all buttons are assigned here, buttons are made class variables?
-
-
-        /*ArrayList<String> test = new ArrayList<>();
-        test.add("bshfgdsjka");
-        test.add("sjhdgjh");
-        test.add("another one?");
-        QuestionView.display("BHFBDH", "Bo", "JSDGKAS", test);*/
-
-
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
-        window.show();
-
+        startMenu(window);
     }
 
     private void startMenu(Stage window) {
@@ -54,10 +41,10 @@ public class SceneManager extends Application {
             //gamemode selection
         });
         buttons.get(1).setOnAction(e->{
-            //leaderboard
+            highScoreMenu(window);
         });
         buttons.get(2).setOnAction(e->{
-            //show highscoreview
+            //show loginView
         });
         buttons.get(3).setOnAction(e->{
             //close game
@@ -79,4 +66,33 @@ public class SceneManager extends Application {
             //run game again
         });
     }
+
+    private void highScoreMenu(Stage window){
+        Scene scene = highScoreView.createScene();
+        setCurrentScene(scene);
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+
+        highScoreView.getReturnButton().setOnAction(e->{
+            startMenu(window);
+        });
+    }
+
+    private void loginMenu(Stage window){
+        Scene scene = logInView.createScene();
+        setCurrentScene(scene);
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+
+    }
+
+    private void gameModeMenu(Stage window){
+        Scene scene = gameModeView.createScene();
+        setCurrentScene(scene);
+        window.setScene(currentScene);
+        window.setTitle(GAME_NAME);
+
+
+    }
+
 }

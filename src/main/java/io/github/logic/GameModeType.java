@@ -1,6 +1,12 @@
 package io.github.logic;
 
 public enum GameModeType {
-    QUIZ,
-    WORD;
+    QUIZ ("Quiz"),
+    WORD ("Word");
+
+    private String name;
+
+    GameModeType(String name) {
+        this.name = name;
+    }
 }
