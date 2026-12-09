@@ -1,7 +1,7 @@
 package io.github;
 
 import io.github.logic.QuizMode;
-import io.github.ui.GameView;
+import io.github.GUI.GameView;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;

@@ -1,4 +1,4 @@
-package io.github.ui;
+package io.github.GUI;
 
 import io.github.logic.*;
 import javafx.animation.AnimationTimer;

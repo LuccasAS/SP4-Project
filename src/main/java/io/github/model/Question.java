@@ -1,4 +1,4 @@
-package service;
+package io.github.model;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;

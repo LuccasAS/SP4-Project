@@ -1,6 +1,4 @@
-package io.github.service;
-
-import io.github.model.User;
+package io.github.model;
 
 public record AuthResult(AuthStatus status, User user) {
 

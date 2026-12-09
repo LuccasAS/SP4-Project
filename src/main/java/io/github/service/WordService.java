@@ -1,6 +1,4 @@
-package service;
-
-import util.HttpService;
+package io.github.service;
 
 public class WordService {
 

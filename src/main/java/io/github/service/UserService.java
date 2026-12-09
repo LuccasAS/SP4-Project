@@ -1,5 +1,7 @@
 package io.github.service;
 
+import io.github.model.AuthResult;
+import io.github.model.AuthStatus;
 import io.github.model.User;
 import io.github.repositories.UserRepository;
 import org.mindrot.jbcrypt.BCrypt;

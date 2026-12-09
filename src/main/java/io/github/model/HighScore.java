@@ -1,6 +1,4 @@
-package io.github.datatypes;
-
-import java.time.LocalDateTime;
+package io.github.model;
 
 public class HighScore {
     /*private final User user;

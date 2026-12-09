@@ -1,4 +1,6 @@
-package io.github.service;
+package io.github.model;
+
+import io.github.service.UserService;
 
 public enum AuthStatus {
     SUCCESS("OK"),

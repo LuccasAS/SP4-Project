@@ -1,8 +1,9 @@
-package service;
+package io.github.service;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import util.HttpService;
+import io.github.model.Question;
+
 import java.util.ArrayList;
 import java.util.List;
 
