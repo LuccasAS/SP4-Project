@@ -11,6 +11,7 @@ public class SceneManager extends Application {
     View startMenuView = new MenuView();
     View highScoreView = new HighScoreView();
     View gameOverView = new GameOverView();
+    View gameModeView = new GameModeView();
     public static Scene currentScene;
 
     public SceneManager() {
@@ -24,6 +25,9 @@ public class SceneManager extends Application {
     public void start(Stage window) throws Exception {
         //test
         //setCurrentScene(startMenuView.createScene());
+
+        //todo: all buttons are assigned here, buttons are made class variables?
+
         ArrayList<String> test = new ArrayList<>();
         test.add("bshfgdsjka");
         test.add("sjhdgjh");
