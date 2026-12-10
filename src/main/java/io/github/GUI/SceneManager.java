@@ -12,19 +12,21 @@ import java.util.List;
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
 
+    private final UserService userService;
+
     //gameviews
-    private final StartMenuView startMenuView = new StartMenuView();
+    private final StartMenuView startMenuView;
     private HighScoreView highScoreView;
     private GameOverView gameOverView;
     private GameModeView gameModeView;
     private Launcher gameLauncher;
-    private LogInView loginMenu;
+    private LogInView logInView;
     private RegisterUserView registerUserView;
-
-    private final UserService userService;
+    private QuestionManagementView questionManagementView;
 
     public SceneManager(UserService userService) {
         this.userService = userService;
+        startMenuView = new StartMenuView(this.userService);
     }
 
     @Override
@@ -37,19 +39,21 @@ public class SceneManager extends Application {
         window.setScene(scene);
         window.setTitle(GAME_NAME);
 
-
-        loginMenu = new LogInView(userService,
+        logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
         highScoreView = new HighScoreView(() -> startMenu(window));
         gameModeView = new GameModeView(() -> startMenu(window));
         registerUserView = new RegisterUserView(userService,
-                ()-> startMenu(window), ()-> loginMenu.loginMenu(window));
+                ()-> startMenu(window), ()-> logInView.loginMenu(window));
+        questionManagementView = new QuestionManagementView(()->startMenu(window));
 
         List<Button> buttons = startMenuView.getButtons();
         buttons.get(0).setOnAction(e -> gameModeView.gameModeMenu(window));
         buttons.get(1).setOnAction(e -> highScoreView.highScoreMenu(window));
-        buttons.get(2).setOnAction(e -> loginMenu.loginMenu(window));
+        buttons.get(2).setOnAction(e -> logInView.loginMenu(window));
         buttons.get(3).setOnAction(e -> window.close());
+
+        startMenuView.getManageQuestionsButton().setOnAction(e-> questionManagementView.createScene());
 
         window.show();
     }

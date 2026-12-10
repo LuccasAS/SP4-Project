@@ -7,7 +7,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
@@ -40,9 +39,6 @@ public class GameModeView extends View {
     public Scene createScene() {
         Label title = new Label("CHOOSE GAMEMODE");
         title.setFont(titleFont);
-
-        Label selectedMode = new Label(gameModeSelector.getValue());
-        Label selectedDifficulty = new Label(difficultySelector.getValue());
 
         returnButton = createCustomButton("Return",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
