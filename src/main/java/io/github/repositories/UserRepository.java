@@ -10,6 +10,7 @@ public class UserRepository extends Repository {
 
     public UserRepository(SQLConnection sqlConnection) {
         super(sqlConnection);
+        createTableBlocking();
     }
 
     @Override
@@ -26,8 +27,6 @@ public class UserRepository extends Repository {
     }
 
     public HashMap<String, User> loadAllBlocking() {
-        createTableBlocking();
-
         HashMap<String, User> users = new HashMap<>();
         sqlConnection.query("SELECT * FROM users", rs -> {
             User user = new User(
