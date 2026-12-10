@@ -1,8 +1,11 @@
 package io.github.GUI;
 
 import javafx.scene.Scene;
+import javafx.stage.Stage;
 
 public class QuestionManagementView extends View{
+    //TODO: make layouts, objects
+
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
@@ -20,5 +23,13 @@ public class QuestionManagementView extends View{
 
 
         return questionManagementScene;
+    }
+
+    public void setQuestionManagementMenu(Stage window){
+        Scene scene = createScene();
+        window.setScene(scene);
+        window.setTitle(SceneManager.GAME_NAME);
+
+
     }
 }

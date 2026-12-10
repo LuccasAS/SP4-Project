@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameModeView extends View {
+    //TODO: category combobox
+    //TODO: start game with selected settings
     private static final double BUTTON_HEIGHT = 60;
     private static final double BUTTON_WIDTH = 145;
 
