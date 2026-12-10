@@ -14,6 +14,8 @@ import static io.github.GUI.SceneManager.GAME_NAME;
 
 
 public class StartMenuView extends View{
+    //TODO: check createScene()
+
     private static final int BUTTON_HEIGHT = 160;
     private static final int BUTTON_WIDTH = 330;
     private static final int VBOX_SPACING = 10;
@@ -23,17 +25,14 @@ public class StartMenuView extends View{
     private Scene mainMenuScene;
 
     public StartMenuView() {
-
     }
 
-    public List<Button> getButtons() {
-        return buttons;
-    }
+    public List<Button> getButtons() { return buttons; }
 
     @Override
     public Scene createScene() {
-        // todo: create buttons for main menu items, title label, username label, right column if teacher?
-        // todo: pull from enum
+        // todo: right column if teacher? options to handle questions
+        // todo: display username if logged in
         Label title = new Label(GAME_NAME);
         title.setFont(font);
 

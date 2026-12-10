@@ -30,17 +30,11 @@ public class GameModeView extends View {
     private Button returnButton;
     private Button startButton;
 
-    public GameModeView(Runnable onBack) {
-        this.onBack = onBack;
-    }
+    public GameModeView(Runnable onBack) { this.onBack = onBack; }
 
-    public Button getReturnButton() {
-        return returnButton;
-    }
+    public Button getReturnButton() { return returnButton; }
 
-    public Button getStartButton() {
-        return startButton;
-    }
+    public Button getStartButton() { return startButton; }
 
     @Override
     public Scene createScene() {

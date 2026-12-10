@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuestionView extends View{
+    //TODO: questionView is displayed when snake eats fruit
+
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
@@ -24,9 +26,7 @@ public class QuestionView extends View{
     public QuestionView() {
     }
 
-    public List<Button> getAnswerButtons() {
-        return answerButtons;
-    }
+    public List<Button> getAnswerButtons() { return answerButtons; }
 
     //displays pop-up window for question
     public void display (String title, String category ,String question, List<String> allAnswers){

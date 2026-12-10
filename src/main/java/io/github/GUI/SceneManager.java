@@ -19,6 +19,7 @@ public class SceneManager extends Application {
     private GameModeView gameModeView;
     private Launcher gameLauncher;
     private LogInView loginMenu;
+    private RegisterUserView registerUserView;
 
     private final UserService userService;
 
@@ -36,7 +37,8 @@ public class SceneManager extends Application {
         window.setScene(scene);
         window.setTitle(GAME_NAME);
 
-        loginMenu = new LogInView(userService, () -> startMenu(window));
+
+        loginMenu = new LogInView(userService, () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
         highScoreView = new HighScoreView(() -> startMenu(window));
         gameModeView = new GameModeView(() -> startMenu(window));
 
@@ -45,6 +47,7 @@ public class SceneManager extends Application {
         buttons.get(1).setOnAction(e -> highScoreView.highScoreMenu(window));
         buttons.get(2).setOnAction(e -> loginMenu.loginMenu(window));
         buttons.get(3).setOnAction(e -> window.close());
+
         window.show();
     }
 

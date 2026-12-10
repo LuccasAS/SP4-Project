@@ -11,40 +11,39 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class LogInView extends View {
+    //TODO: log in functionality with user service
+
     private static final int BUTTON_HEIGHT = 60;
     private static final int BUTTON_WIDTH = 145;
 
     private final UserService userService;
     private final Runnable onBack;
+    private final Runnable onNewUser;
 
     private Font titleFont = loadCustomFont(52);
     private Font textFont = loadCustomFont(18);
     private TextField userNameField;
     private TextField passwordField;
     private Button returnButton;
-    private Button useCredentialsButton;
+    private Button checkCredentialsButton;
+    private Button registerUserButton;
     private Scene logInScene;
 
-    public LogInView(UserService userService, Runnable onBack) {
+    public LogInView(UserService userService, Runnable onBack, Runnable onNewUser) {
         this.userService = userService;
         this.onBack = onBack;
+        this.onNewUser = onNewUser;
     }
 
-    public TextField getUserNameField() {
-        return userNameField;
-    }
+    public TextField getUserNameField() { return userNameField; }
 
-    public TextField getPasswordField() {
-        return passwordField;
-    }
+    public TextField getPasswordField() { return passwordField; }
 
-    public Button getReturnButton() {
-        return returnButton;
-    }
+    public Button getReturnButton() { return returnButton; }
 
-    public Button getUseCredentialsButton() {
-        return useCredentialsButton;
-    }
+    public Button getCheckCredentialsButton() { return checkCredentialsButton; }
+
+    public Button getRegisterUserButton() { return registerUserButton; }
 
     @Override
     public Scene createScene() {
@@ -59,9 +58,11 @@ public class LogInView extends View {
         userNameField = new TextField();
         passwordField = new TextField();
 
-        useCredentialsButton = createCustomButton("Log In",
+        checkCredentialsButton = createCustomButton("Log In",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
         returnButton = createCustomButton("Return",
+                BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
+        registerUserButton= createCustomButton("Register User",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
 
         GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
@@ -70,8 +71,9 @@ public class LogInView extends View {
         mainLayout.add(password, 0, 2);
         mainLayout.add(userNameField, 1, 1);
         mainLayout.add(passwordField, 1, 2);
-        mainLayout.add(useCredentialsButton, 2, 2);
-        mainLayout.add(returnButton, 2, 0);
+        mainLayout.add(checkCredentialsButton, 1, 3);
+        mainLayout.add(returnButton, 3, 0);
+        mainLayout.add(registerUserButton, 2,0);
 
         mainLayout.setAlignment(Pos.CENTER);
         mainLayout.setBackground(BACKGROUND);
@@ -86,15 +88,16 @@ public class LogInView extends View {
         window.setTitle(SceneManager.GAME_NAME);
 
         getReturnButton().setOnAction(e -> onBack.run());
-        getUseCredentialsButton().setOnAction(e -> {
+        getRegisterUserButton().setOnAction(e-> onNewUser.run());
+        getCheckCredentialsButton().setOnAction(e -> {
             //check entered credentials (username, password)
             String username = getUserNameField().getText();
             String password = getPasswordField().getText();
 
             if (userService.login(username, password).isSuccess()){
-                //tell user that they are logged in, return to start menu
+                //todo: tell user that they are logged in, return to start menu
             } else {
-                //try again
+                //todo: try again, call view again or smt
             }
         });
     }

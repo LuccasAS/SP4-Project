@@ -27,8 +27,6 @@ public abstract class View {
         return new Scene(layout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
-
-
     public static Button createCustomButton(String text, double height, double width, Background background, Font font){
         Button button = new Button(text);
         button.setBackground(background);
@@ -64,7 +62,6 @@ public abstract class View {
 
     public static Font loadCustomFont(double size){
         return Font.loadFont(View.class.getResourceAsStream("/fonts/pixelFont.ttf"), size);
-
     }
 
     public static ImageView createImageView(String path){

@@ -12,6 +12,8 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class HighScoreView extends View {
+    //TODO: highscore table is fetched and used in tableView
+
     private TableView<HighScore> quizTable;
     private Button returnButton;
     private final Font titleFont = loadCustomFont(52);
@@ -24,14 +26,11 @@ public class HighScoreView extends View {
         this.onBack = onBack;
     }
 
-    public Button getReturnButton() {
-        return returnButton;
-    }
+    public Button getReturnButton() { return returnButton; }
 
     //todo: finish with tableview
     @Override
     public Scene createScene() {
-
         quizTable = new TableView<>();
 
         Label title = new Label("LEADERBOARD");
@@ -41,7 +40,7 @@ public class HighScoreView extends View {
                 createButtonBackground(BUTTON_PICTURE_GENERAL), textFont);
 
 
-        //todo: arrange layout
+        //todo: arrange layout, looks ass but this works
         BorderPane mainLayout = new BorderPane();
         GridPane centerLayout = new GridPane(10,10);
         centerLayout.setBackground(BACKGROUND);
