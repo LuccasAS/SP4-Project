@@ -17,20 +17,22 @@ public class SceneManager extends Application {
     HighScoreView highScoreView = new HighScoreView();
     GameOverView gameOverView = new GameOverView();
     GameModeView gameModeView = new GameModeView();
-    LogInView logInView = new LogInView();
     Launcher gameLauncher = new Launcher();
 
-    //UserService userService = new UserService()
+    private LogInView loginMenu;
+
+    private final UserService userService;
     public static Scene currentScene;
 
-    public SceneManager() {
+    public SceneManager(UserService userService) {
+        this.userService = userService;
     }
 
     public static void setCurrentScene(Scene scene) {
         currentScene = scene;
     }
 
-    public void setScene(Scene scene, Stage window){
+    public void setScene(Scene scene, Stage window) {
         setCurrentScene(scene);
         window.setScene(currentScene);
         window.setTitle(GAME_NAME);
@@ -38,67 +40,55 @@ public class SceneManager extends Application {
     }
 
     @Override
-    public void start(Stage window) throws Exception {
+    public void start(Stage window) {
         startMenu(window);
     }
 
     private void startMenu(Stage window) {
         Scene scene = startMenuView.createScene();
         setScene(scene, window);
+        loginMenu = new LogInView(userService, () -> startMenu(window));
 
 
         List<Button> buttons = startMenuView.getButtons();
-        buttons.get(0).setOnAction(e->{
+        buttons.get(0).setOnAction(e -> {
             gameModeMenu(window);
         });
-        buttons.get(1).setOnAction(e->{
+        buttons.get(1).setOnAction(e -> {
             highScoreMenu(window);
         });
-        buttons.get(2).setOnAction(e-> loginMenu(window));
-        buttons.get(3).setOnAction(e-> window.close());
+        buttons.get(2).setOnAction(e -> loginMenu.loginMenu(window));
+        buttons.get(3).setOnAction(e -> window.close());
         window.show();
     }
 
-    private void gameOverMenu(Stage window){
+    private void gameOverMenu(Stage window) {
         Scene scene = gameOverView.createScene();
         setScene(scene, window);
 
-        gameOverView.getReturnButton().setOnAction(e->{
+        gameOverView.getReturnButton().setOnAction(e -> {
             startMenu(window);
         });
-        gameOverView.getTryAgainButton().setOnAction(e->{
+        gameOverView.getTryAgainButton().setOnAction(e -> {
             //run game again
         });
     }
 
-    private void highScoreMenu(Stage window){
+    private void highScoreMenu(Stage window) {
         Scene scene = highScoreView.createScene();
         setScene(scene, window);
 
-        highScoreView.getReturnButton().setOnAction(e->startMenu(window));
+        highScoreView.getReturnButton().setOnAction(e -> startMenu(window));
     }
 
-    private void loginMenu(Stage window){
-        Scene scene = logInView.createScene();
-        setScene(scene, window);
-
-        logInView.getReturnButton().setOnAction(e->startMenu(window));
-        logInView.getUseCredentialsButton().setOnAction(e->{
-            //check entered credentials (username, password)
-            String username = logInView.getUserNameField().getText();
-            String password = logInView.getPasswordField().getText();
-
-        });
-    }
-
-    private void gameModeMenu(Stage window){
+    private void gameModeMenu(Stage window) {
         Scene scene = gameModeView.createScene();
         setScene(scene, window);
 
-        gameModeView.getReturnButton().setOnAction(e->{
+        gameModeView.getReturnButton().setOnAction(e -> {
             startMenu(window);
         });
-        gameModeView.getStartButton().setOnAction(e->{
+        gameModeView.getStartButton().setOnAction(e -> {
             //todo: starts game with selected settings
         });
     }
