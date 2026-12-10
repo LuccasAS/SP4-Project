@@ -16,6 +16,8 @@ public abstract class View {
     public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1pressed.png";
     public static final double SCENE_WIDTH = 1820;
     public static final double SCENE_HEIGHT = 980;
+    public static final int GRID_HGAP = 10;
+    public static final int GRID_VGAP = 10;
     public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
     public static final Background BUTTONBACKGROUND = createButtonBackground(BUTTON_PICTURE_GENERAL);
 

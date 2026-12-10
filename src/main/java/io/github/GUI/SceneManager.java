@@ -1,6 +1,7 @@
 package io.github.GUI;
 
 import io.github.Launcher;
+import io.github.service.UserService;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -10,12 +11,16 @@ import java.util.List;
 
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
+
+    //gameviews
     StartMenuView startMenuView = new StartMenuView();
     HighScoreView highScoreView = new HighScoreView();
     GameOverView gameOverView = new GameOverView();
     GameModeView gameModeView = new GameModeView();
     LogInView logInView = new LogInView();
     Launcher gameLauncher = new Launcher();
+
+    //UserService userService = new UserService()
     public static Scene currentScene;
 
     public SceneManager() {
@@ -51,6 +56,7 @@ public class SceneManager extends Application {
         });
         buttons.get(2).setOnAction(e->{
             //show loginView
+            loginMenu(window);
         });
         buttons.get(3).setOnAction(e->{
             //close game
@@ -75,15 +81,20 @@ public class SceneManager extends Application {
         Scene scene = highScoreView.createScene();
         setScene(scene, window);
 
-        highScoreView.getReturnButton().setOnAction(e->{
-            startMenu(window);
-        });
+        highScoreView.getReturnButton().setOnAction(e->startMenu(window));
     }
 
     private void loginMenu(Stage window){
         Scene scene = logInView.createScene();
         setScene(scene, window);
 
+        logInView.getReturnButton().setOnAction(e->startMenu(window));
+        logInView.getUseCredentialsButton().setOnAction(e->{
+            //check entered credentials (username, password)
+            String username = logInView.getUserNameField().getText();
+            String password = logInView.getPasswordField().getText();
+
+        });
     }
 
     private void gameModeMenu(Stage window){

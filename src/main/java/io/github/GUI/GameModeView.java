@@ -16,8 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameModeView extends View {
-    private static final double BUTTON_HEIGHT = 80;
-    private static final double BUTTON_WIDTH = 165;
+    private static final double BUTTON_HEIGHT = 60;
+    private static final double BUTTON_WIDTH = 145;
 
     private ComboBox<String> gameModeSelector = getGameModes();
     private ComboBox<String> difficultySelector = getDifficulties();
@@ -53,19 +53,15 @@ public class GameModeView extends View {
         HBox topLayout = new HBox(title);
         topLayout.setAlignment(Pos.CENTER);
 
-        GridPane centerLayout = new GridPane(10,10);
-        centerLayout.add(gameModeSelector, 0,0);
-        centerLayout.add(difficultySelector,0,1);
-        centerLayout.add(startButton, 0,2);
-        centerLayout.add(selectedMode, 1, 0);
-        centerLayout.add(selectedDifficulty, 1,1);
-        centerLayout.add(returnButton, 2, 0);
+        GridPane mainLayout = new GridPane(10,10);
+        mainLayout.add(title, 1,0);
+        mainLayout.add(gameModeSelector, 0,1);
+        mainLayout.add(difficultySelector,0,2);
+        mainLayout.add(startButton, 2,2);
+        mainLayout.add(returnButton, 2, 1);
 
-        centerLayout.setAlignment(Pos.CENTER);
+        mainLayout.setAlignment(Pos.CENTER);
 
-        BorderPane mainLayout = new BorderPane();
-        mainLayout.setCenter(centerLayout);
-        mainLayout.setTop(topLayout);
 
         mainLayout.setBackground(BACKGROUND);
 
