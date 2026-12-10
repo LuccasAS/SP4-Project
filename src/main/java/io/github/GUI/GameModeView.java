@@ -11,6 +11,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,8 @@ import java.util.List;
 public class GameModeView extends View {
     private static final double BUTTON_HEIGHT = 60;
     private static final double BUTTON_WIDTH = 145;
+
+    private Runnable onBack;
 
     private ComboBox<String> gameModeSelector = getGameModes();
     private ComboBox<String> difficultySelector = getDifficulties();
@@ -27,7 +30,9 @@ public class GameModeView extends View {
     private Button returnButton;
     private Button startButton;
 
-    public GameModeView() {}
+    public GameModeView(Runnable onBack) {
+        this.onBack = onBack;
+    }
 
     public Button getReturnButton() {
         return returnButton;
@@ -87,5 +92,16 @@ public class GameModeView extends View {
         }
         box.getItems().addAll(difficulties);
         return box;
+    }
+
+    public void gameModeMenu(Stage window) {
+        Scene scene = createScene();
+        window.setScene(scene);
+        window.setTitle(SceneManager.GAME_NAME);
+
+        getReturnButton().setOnAction(e -> onBack.run());
+        getStartButton().setOnAction(e -> {
+            //todo: starts game with selected settings
+        });
     }
 }

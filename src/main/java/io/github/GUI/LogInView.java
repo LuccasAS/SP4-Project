@@ -91,6 +91,11 @@ public class LogInView extends View {
             String username = getUserNameField().getText();
             String password = getPasswordField().getText();
 
+            if (userService.login(username, password).isSuccess()){
+                //tell user that they are logged in, return to start menu
+            } else {
+                //try again
+            }
         });
     }
 

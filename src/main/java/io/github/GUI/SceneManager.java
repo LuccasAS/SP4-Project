@@ -13,30 +13,17 @@ public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
 
     //gameviews
-    StartMenuView startMenuView = new StartMenuView();
-    HighScoreView highScoreView = new HighScoreView();
-    GameOverView gameOverView = new GameOverView();
-    GameModeView gameModeView = new GameModeView();
-    Launcher gameLauncher = new Launcher();
-
+    private final StartMenuView startMenuView = new StartMenuView();
+    private HighScoreView highScoreView;
+    private GameOverView gameOverView;
+    private GameModeView gameModeView;
+    private Launcher gameLauncher;
     private LogInView loginMenu;
 
     private final UserService userService;
-    public static Scene currentScene;
 
     public SceneManager(UserService userService) {
         this.userService = userService;
-    }
-
-    public static void setCurrentScene(Scene scene) {
-        currentScene = scene;
-    }
-
-    public void setScene(Scene scene, Stage window) {
-        setCurrentScene(scene);
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
-        //window.setFullScreen(true);
     }
 
     @Override
@@ -46,51 +33,19 @@ public class SceneManager extends Application {
 
     private void startMenu(Stage window) {
         Scene scene = startMenuView.createScene();
-        setScene(scene, window);
-        loginMenu = new LogInView(userService, () -> startMenu(window));
+        window.setScene(scene);
+        window.setTitle(GAME_NAME);
 
+        loginMenu = new LogInView(userService, () -> startMenu(window));
+        highScoreView = new HighScoreView(() -> startMenu(window));
+        gameModeView = new GameModeView(() -> startMenu(window));
 
         List<Button> buttons = startMenuView.getButtons();
-        buttons.get(0).setOnAction(e -> {
-            gameModeMenu(window);
-        });
-        buttons.get(1).setOnAction(e -> {
-            highScoreMenu(window);
-        });
+        buttons.get(0).setOnAction(e -> gameModeView.gameModeMenu(window));
+        buttons.get(1).setOnAction(e -> highScoreView.highScoreMenu(window));
         buttons.get(2).setOnAction(e -> loginMenu.loginMenu(window));
         buttons.get(3).setOnAction(e -> window.close());
         window.show();
-    }
-
-    private void gameOverMenu(Stage window) {
-        Scene scene = gameOverView.createScene();
-        setScene(scene, window);
-
-        gameOverView.getReturnButton().setOnAction(e -> {
-            startMenu(window);
-        });
-        gameOverView.getTryAgainButton().setOnAction(e -> {
-            //run game again
-        });
-    }
-
-    private void highScoreMenu(Stage window) {
-        Scene scene = highScoreView.createScene();
-        setScene(scene, window);
-
-        highScoreView.getReturnButton().setOnAction(e -> startMenu(window));
-    }
-
-    private void gameModeMenu(Stage window) {
-        Scene scene = gameModeView.createScene();
-        setScene(scene, window);
-
-        gameModeView.getReturnButton().setOnAction(e -> {
-            startMenu(window);
-        });
-        gameModeView.getStartButton().setOnAction(e -> {
-            //todo: starts game with selected settings
-        });
     }
 
 }

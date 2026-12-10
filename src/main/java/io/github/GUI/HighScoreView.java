@@ -9,15 +9,19 @@ import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 public class HighScoreView extends View {
-    TableView<HighScore> quizTable;
-    Button returnButton;
-    Font titleFont = loadCustomFont(52);
-    Font textFont = loadCustomFont(24);
+    private TableView<HighScore> quizTable;
+    private Button returnButton;
+    private final Font titleFont = loadCustomFont(52);
+    private final Font textFont = loadCustomFont(24);
     private Scene highScoreScene;
 
-    public HighScoreView() {
+    private Runnable onBack;
+
+    public HighScoreView(Runnable onBack) {
+        this.onBack = onBack;
     }
 
     public Button getReturnButton() {
@@ -58,5 +62,13 @@ public class HighScoreView extends View {
         //creates columns for each datatype in highscores fetched from database along with titles for each column
         //adds all columns to table
         return quizTable;
+    }
+
+    public void highScoreMenu(Stage window) {
+        Scene scene = createScene();
+        window.setScene(scene);
+        window.setTitle(SceneManager.GAME_NAME);
+
+        getReturnButton().setOnAction(e -> onBack.run());
     }
 }

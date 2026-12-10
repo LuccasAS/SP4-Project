@@ -17,19 +17,19 @@ public class QuestionView extends View{
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
-    private static List<Button> answerButtons;
-    private static Font titleFont = loadCustomFont(24);
-    private static Font textFont = loadCustomFont(16);
+    private List<Button> answerButtons;
+    private final Font titleFont = loadCustomFont(24);
+    private final Font textFont = loadCustomFont(16);
 
     public QuestionView() {
     }
 
-    public static List<Button> getAnswerButtons() {
+    public List<Button> getAnswerButtons() {
         return answerButtons;
     }
 
     //displays pop-up window for question
-    public static void display (String title, String category ,String question, List<String> allAnswers){
+    public void display (String title, String category ,String question, List<String> allAnswers){
         Stage window = new Stage(StageStyle.UNDECORATED);
 
         //vindue skal håndteres før man kan gå tilbage til forrige vindue
@@ -60,7 +60,7 @@ public class QuestionView extends View{
         window.showAndWait(); //blokerer brugerinput før questionBox er lukket
     }
 
-    private static List<Button> createButtons(List<String> allAnswers){
+    private List<Button> createButtons(List<String> allAnswers){
         List<Button> answerButtons = new ArrayList<>();
 
         for (String answer : allAnswers) {
