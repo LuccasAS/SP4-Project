@@ -54,14 +54,8 @@ public class SceneManager extends Application {
         buttons.get(1).setOnAction(e->{
             highScoreMenu(window);
         });
-        buttons.get(2).setOnAction(e->{
-            //show loginView
-            loginMenu(window);
-        });
-        buttons.get(3).setOnAction(e->{
-            //close game
-            window.close();
-        });
+        buttons.get(2).setOnAction(e-> loginMenu(window));
+        buttons.get(3).setOnAction(e-> window.close());
         window.show();
     }
 
