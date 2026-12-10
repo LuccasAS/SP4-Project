@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.model.AuthResult;
 import io.github.service.UserService;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
 
 public class RegisterUserView extends View{
@@ -16,19 +18,22 @@ public class RegisterUserView extends View{
 
     private final UserService userService;
     private final Runnable onBack;
+    private final Runnable onSuccess;
 
     private Font titleFont = loadCustomFont(52);
     private Font textFont = loadCustomFont(18);
     private TextField userNameField;
     private TextField passwordField;
     private TextField repeatPasswordField;
+    private Label showMessage;
     private Button returnButton;
     private Button registerButton;
     private Scene registerUserScene;
 
-    public RegisterUserView(UserService userService, Runnable onBack) {
+    public RegisterUserView(UserService userService, Runnable onBack, Runnable onSuccess) {
         this.userService = userService;
         this.onBack = onBack;
+        this.onSuccess = onSuccess;
     }
 
     public TextField getUserNameField() {
@@ -77,7 +82,7 @@ public class RegisterUserView extends View{
         mainLayout.add(userNameField, 1, 1);
         mainLayout.add(passwordField, 1, 2);
         mainLayout.add(repeatPasswordField, 1,3);
-        mainLayout.add(registerButton, 2, 2);
+        mainLayout.add(registerButton, 2, 3);
         mainLayout.add(returnButton, 2, 0);
 
         mainLayout.setAlignment(Pos.CENTER);
@@ -99,11 +104,22 @@ public class RegisterUserView extends View{
             String password = getPasswordField().getText();
             String repeatPassword = getRepeatPasswordField().getText();
 
+            AuthResult result = userService.register(username, password, repeatPassword);
+            showMessage = new Label(result.getMessage());
+            showMessage.setFont(textFont);
+            Button okButton = createCustomButton("OK", 60, 145, BUTTONBACKGROUND, textFont);
 
-            if (userService.register(username, password, repeatPassword).isSuccess()){
-                //todo: tell user that they are registered, return to log in menu
+            Popup registrationStatus = new Popup();
+            registrationStatus.getContent().add(showMessage);
+            registrationStatus.getContent().add(okButton);
+
+            okButton.setOnAction(f-> registrationStatus.hide());
+
+            if (!result.isSuccess()){
+                registrationStatus.show(window);
             } else {
-                //todo: try again, call view again or smt
+                registrationStatus.show(window);
+                onSuccess.run();
             }
         });
     }

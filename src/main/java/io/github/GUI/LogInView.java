@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.model.AuthResult;
 import io.github.service.UserService;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,11 +9,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
 
 public class LogInView extends View {
-    //TODO: log in functionality with user service
-
     private static final int BUTTON_HEIGHT = 60;
     private static final int BUTTON_WIDTH = 145;
 
@@ -27,6 +27,7 @@ public class LogInView extends View {
     private Button returnButton;
     private Button checkCredentialsButton;
     private Button registerUserButton;
+    private Label showMessage;
     private Scene logInScene;
 
     public LogInView(UserService userService, Runnable onBack, Runnable onNewUser) {
@@ -51,9 +52,11 @@ public class LogInView extends View {
         Label title = new Label("Log In");
         Label username = new Label("Username");
         Label password = new Label("Password");
+        showMessage = new Label("");
         title.setFont(titleFont);
         username.setFont(textFont);
         password.setFont(textFont);
+        showMessage.setFont(textFont);
 
         userNameField = new TextField();
         passwordField = new TextField();
@@ -74,6 +77,7 @@ public class LogInView extends View {
         mainLayout.add(checkCredentialsButton, 1, 3);
         mainLayout.add(returnButton, 3, 0);
         mainLayout.add(registerUserButton, 2,0);
+        //mainLayout.add(showMessage, 2,1);
 
         mainLayout.setAlignment(Pos.CENTER);
         mainLayout.setBackground(BACKGROUND);
@@ -94,10 +98,21 @@ public class LogInView extends View {
             String username = getUserNameField().getText();
             String password = getPasswordField().getText();
 
-            if (userService.login(username, password).isSuccess()){
-                //todo: tell user that they are logged in, return to start menu
+            AuthResult result = userService.login(username, password);
+            showMessage = new Label(result.getMessage());
+            Button okButton = createCustomButton("OK", 60, 145, BUTTONBACKGROUND, textFont);
+
+            Popup loginStatus = new Popup();
+            loginStatus.getContent().add(showMessage);
+            loginStatus.getContent().add(okButton);
+
+            okButton.setOnAction(f-> loginStatus.hide());
+
+            if (!result.isSuccess()){
+                loginStatus.show(window);
             } else {
-                //todo: try again, call view again or smt
+                loginStatus.show(window);
+                onBack.run();
             }
         });
     }

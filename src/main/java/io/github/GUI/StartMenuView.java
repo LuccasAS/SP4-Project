@@ -16,8 +16,8 @@ import static io.github.GUI.SceneManager.GAME_NAME;
 public class StartMenuView extends View{
     //TODO: check createScene()
 
-    private static final int BUTTON_HEIGHT = 160;
-    private static final int BUTTON_WIDTH = 330;
+    private static final int BUTTON_HEIGHT = 80;
+    private static final int BUTTON_WIDTH = 165;
     private static final int VBOX_SPACING = 10;
 
     private List<Button> buttons;
