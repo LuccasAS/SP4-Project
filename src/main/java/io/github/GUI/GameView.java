@@ -26,7 +26,7 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 
 public class GameView extends Canvas {
-    private static final int CELL_SIZE = 40;
+    private final int cellSize;                             // beregnes så brættet passer i vinduet
     private static final int HUD_HEIGHT = 50;                // højden på bjælken i toppen
     private static final long TICK_NANOS = 150_000_000L;     // 150 ms pr. skridt
 
@@ -38,7 +38,7 @@ public class GameView extends Canvas {
 
     private final GameMode gameMode;
     private final GraphicsContext gc = getGraphicsContext2D();
-    private final SnakeRenderer renderer = new SnakeRenderer(CELL_SIZE);
+    private final SnakeRenderer renderer;
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
     private long lastTick = 0;
@@ -75,9 +75,11 @@ public class GameView extends Canvas {
     };
 
     public GameView(GameMode gameMode) {
-        super(gameMode.getBoard().getWidth() * CELL_SIZE,
-                gameMode.getBoard().getHeight() * CELL_SIZE + HUD_HEIGHT);
+        super(gameMode.getBoard().getWidth() * cellSizeFor(gameMode),
+                gameMode.getBoard().getHeight() * cellSizeFor(gameMode) + HUD_HEIGHT);
         this.gameMode = gameMode;
+        this.cellSize = cellSizeFor(gameMode);
+        this.renderer = new SnakeRenderer(cellSize);
 
         setFocusTraversable(true);
         setOnKeyPressed(event -> {
@@ -89,6 +91,13 @@ public class GameView extends Canvas {
             }
         });
         draw(1.0);
+    }
+
+    // Største cellestørrelse hvor hele brættet + HUD kan være i vinduet
+    private static int cellSizeFor(GameMode gameMode) {
+        int byWidth = View.SCENE_WIDTH / gameMode.getBoard().getWidth();
+        int byHeight = (View.SCENE_HEIGHT - HUD_HEIGHT) / gameMode.getBoard().getHeight();
+        return Math.min(byWidth, byHeight);
     }
 
     public void start() {
@@ -120,7 +129,7 @@ public class GameView extends Canvas {
                 renderer.drawFruit(gc, item.getCell());
             } else {
                 gc.setFill(Color.RED);
-                gc.fillOval(item.getCell().getX() * CELL_SIZE, item.getCell().getY() * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                gc.fillOval(item.getCell().getX() * cellSize, item.getCell().getY() * cellSize, cellSize, cellSize);
             }
         }
 
@@ -139,7 +148,7 @@ public class GameView extends Canvas {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 gc.setFill((x + y) % 2 == 0 ? LIGHT_GREEN : DARK_GREEN);
-                gc.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+                gc.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
             }
         }
     }

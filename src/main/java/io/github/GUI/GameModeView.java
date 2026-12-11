@@ -15,6 +15,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -105,7 +106,7 @@ public class GameModeView extends View {
         }
         GameView view = new GameView(new QuizMode(30, 30, questions));
         System.out.println(questions);
-        Scene scene = new Scene(new Group(view));
+        Scene scene = new Scene(new StackPane(view), SCENE_WIDTH, SCENE_HEIGHT);
         window.setTitle(SceneManager.GAME_NAME);
         window.setScene(scene);
         window.show();
