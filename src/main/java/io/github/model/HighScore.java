@@ -1,36 +1,10 @@
 package io.github.model;
 
-public class HighScore {
-    /*private final User user;
-    private final int score;
-    private final GameModeType mode;
-    private final LocalDateTime date;
+import io.github.logic.GameModeType;
 
-    public HighScore(User user, int score, GameModeType mode, LocalDateTime date) {
-        this.user = user;
-        this.score = score;
-        this.mode = mode;
-        this.date = date;
-    }
+import java.time.LocalDateTime;
 
-    public User getUser() {
-        return user;
-    }
 
-    public int getScore() {
-        return score;
-    }
+public record HighScore(String username, int score, GameModeType mode, LocalDateTime date) {
 
-    public GameModeType getMode() {
-        return mode;
-    }
-
-    public LocalDateTime getDate() {
-        return date;
-    }
-
-    @Override
-    public String toString(){
-        return user.getUsername() + " - " + score + "  " + date;
-    }*/
 }
