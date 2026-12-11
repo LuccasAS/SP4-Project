@@ -2,7 +2,6 @@ package io.github.GUI;
 
 import io.github.logic.Item;
 import io.github.logic.Fruit;
-import io.github.logic.;
 import io.github.logic.Direction;
 import io.github.logic.GameMode;
 import io.github.logic.QuizMode;
