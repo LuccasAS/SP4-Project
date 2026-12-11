@@ -24,21 +24,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameModeView extends View {
-    //TODO: category combobox
-    //TODO: start game with selected settings
     private static final double BUTTON_HEIGHT = 60;
     private static final double BUTTON_WIDTH = 145;
 
-    private Runnable onBack;
-    private TriviaService triviaService;
-    private HighScoreService highScoreService;
+    private final Runnable onBack;
+    private final TriviaService triviaService;
+    private final HighScoreService highScoreService;
 
-    private ComboBox<GameModeType> gameModeSelector = getGameModes();
-    private ComboBox<Difficulty> difficultySelector = getDifficulties();
-    private ComboBox<Category> categorySelector = getCategories();
-    private Scene gameModeScene;
-    private Font titleFont = loadCustomFont(48);
-    private Font textFont = loadCustomFont(18);
+    private final ComboBox<GameModeType> gameModeSelector = getGameModes();
+    private final ComboBox<Difficulty> difficultySelector = getDifficulties();
+    private final ComboBox<Category> categorySelector = getCategories();
+    private final Font titleFont = loadCustomFont(48);
+    private final Font textFont = loadCustomFont(18);
     private Button returnButton;
     private Button startButton;
 
@@ -82,8 +79,7 @@ public class GameModeView extends View {
 
         mainLayout.setBackground(BACKGROUND);
 
-        gameModeScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return gameModeScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     private ComboBox<GameModeType> getGameModes() {

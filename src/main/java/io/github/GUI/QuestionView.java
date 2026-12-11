@@ -16,8 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuestionView extends View{
-    //TODO: questionView is displayed when snake eats fruit
-
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
@@ -25,7 +23,7 @@ public class QuestionView extends View{
     private final Font titleFont = loadCustomFont(24);
     private final Font textFont = loadCustomFont(16);
 
-    private QuizMode quiz;
+    private final QuizMode quiz;
 
     public QuestionView(QuizMode quiz) {
         this.quiz = quiz;

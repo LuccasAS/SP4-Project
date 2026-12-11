@@ -9,8 +9,6 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class GameOverView extends View {
-    //TODO: game is launched again if user chooses to do so with try again button
-
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
@@ -19,7 +17,6 @@ public class GameOverView extends View {
 
     private Button returnButton;
     private Button tryAgainButton;
-    private Scene gameOverScene;
 
     public GameOverView(Runnable onBack, Runnable onRetry) {
         this.onBack = onBack;
@@ -49,8 +46,7 @@ public class GameOverView extends View {
         mainLayout.add(tryAgainButton, 0,2);
         mainLayout.add(returnButton, 2,2);
 
-        gameOverScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return gameOverScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     public void gameOverMenu(Stage window) {

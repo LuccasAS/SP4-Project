@@ -24,8 +24,6 @@ public class QuestionManagementView extends View{
     private final Font titleFont = loadCustomFont(48);
     private final Font textFont = loadCustomFont(18);
 
-    private Scene questionManagementScene;
-
     public QuestionManagementView(Runnable onBack) {
         this.onBack = onBack;
     }
@@ -58,8 +56,7 @@ public class QuestionManagementView extends View{
         mainLayout.add(uploadButton, 0, 2);
         mainLayout.setBackground(BACKGROUND);
 
-        questionManagementScene = new Scene(mainLayout);
-        return questionManagementScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     public void setQuestionManagementMenu(Stage window){

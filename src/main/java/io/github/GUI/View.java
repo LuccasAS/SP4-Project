@@ -49,7 +49,8 @@ public abstract class View {
 
         if (input != null) {
             Image i = new Image(input);
-            BackgroundSize size = new BackgroundSize(330, 160, false, false, true, false);
+            BackgroundSize size = new BackgroundSize(330, 160,
+                    false, false, true, false);
             BackgroundImage bgi = new BackgroundImage(i, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT,
                     BackgroundPosition.DEFAULT,

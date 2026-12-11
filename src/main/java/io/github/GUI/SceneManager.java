@@ -44,7 +44,7 @@ public class SceneManager extends Application {
 
         logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
-        highScoreView = new HighScoreView(() -> startMenu(window));
+        highScoreView = new HighScoreView(() -> startMenu(window), highScoreService);
         gameModeView = new GameModeView(() -> startMenu(window), triviaService, highScoreService);
         registerUserView = new RegisterUserView(userService,
                 ()-> startMenu(window), ()-> logInView.loginMenu(window));

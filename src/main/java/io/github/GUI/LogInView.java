@@ -21,8 +21,8 @@ public class LogInView extends View {
     private final Runnable onBack;
     private final Runnable onNewUser;
 
-    private Font titleFont = loadCustomFont(52);
-    private Font textFont = loadCustomFont(18);
+    private final Font titleFont = loadCustomFont(52);
+    private final Font textFont = loadCustomFont(18);
     private TextField userNameField;
     private TextField passwordField;
     private Button returnButton;
