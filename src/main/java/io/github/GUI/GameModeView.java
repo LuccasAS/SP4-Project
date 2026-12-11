@@ -23,6 +23,7 @@ public class GameModeView extends View {
     private static final double BUTTON_WIDTH = 145;
 
     private Runnable onBack;
+    private Launcher launcher;
 
     private ComboBox<String> gameModeSelector = getGameModes();
     private ComboBox<String> difficultySelector = getDifficulties();
