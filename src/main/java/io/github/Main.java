@@ -10,7 +10,7 @@ public class Main {
     static void main() {
         String username = System.getenv("USERNAME");
         String password = System.getenv("PASSWORD");
-        SQLConnection sqlConnection = new SQLConnection(username, password, "localhost", 3306, "snake", 2);
+        SQLConnection sqlConnection = new SQLConnection(username, password, "project-26cb983e-8d1e-49b5-996:europe-west10:free-trial-first-project", "snake", 2);
         UserRepository userRepository = new UserRepository(sqlConnection);
         UserService userService = new UserService(userRepository);
 
