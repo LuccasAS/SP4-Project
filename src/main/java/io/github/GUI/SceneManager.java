@@ -1,6 +1,5 @@
 package io.github.GUI;
 
-import io.github.Launcher;
 import io.github.service.UserService;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -17,7 +16,6 @@ public class SceneManager extends Application {
     //gameviews
     private final StartMenuView startMenuView;
     private HighScoreView highScoreView;
-    private GameOverView gameOverView;
     private GameModeView gameModeView;
     private LogInView logInView;
     private RegisterUserView registerUserView;
