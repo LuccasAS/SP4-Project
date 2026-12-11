@@ -1,5 +1,7 @@
 package io.github.GUI;
 
+import io.github.logic.QuizMode;
+import io.github.model.Question;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -23,26 +25,30 @@ public class QuestionView extends View{
     private final Font titleFont = loadCustomFont(24);
     private final Font textFont = loadCustomFont(16);
 
-    public QuestionView() {}
+    private QuizMode quiz;
+
+    public QuestionView(QuizMode quiz) {
+        this.quiz = quiz;
+    }
 
     public List<Button> getAnswerButtons() { return answerButtons; }
 
     //displays pop-up window for question
-    public void display (String category ,String question, List<String> allAnswers){
+    public void display (){
         Stage window = new Stage(StageStyle.UNDECORATED);
-
+        Question question = quiz.getPendingQuestion();
         //vindue skal håndteres før man kan gå tilbage til forrige vindue
         window.initModality(Modality.APPLICATION_MODAL);
 
         window.setMinWidth(250);
 
-        Label categoryText = new Label(category);
+        Label categoryText = new Label(question.category);
         categoryText.setFont(textFont);
 
-        Label questionText = new Label(question);
+        Label questionText = new Label(question.question);
         questionText.setFont(titleFont);
 
-        answerButtons = createButtons(allAnswers);
+        answerButtons = createButtons(question.getAllAnswers(), window);
 
         VBox layout = new VBox(10);
         layout.getChildren().addAll(categoryText, questionText);
@@ -58,14 +64,18 @@ public class QuestionView extends View{
         window.showAndWait(); //blokerer brugerinput før questionBox er lukket
     }
 
-    private List<Button> createButtons(List<String> allAnswers){
+    private List<Button> createButtons(List<String> allAnswers, Stage window){
         List<Button> answerButtons = new ArrayList<>();
 
         for (String answer : allAnswers) {
-            Button a = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
+            Button button = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
                     createButtonBackground(BUTTON_PICTURE_GENERAL),
                     textFont);
-            answerButtons.add(a);
+            answerButtons.add(button);
+            button.setOnAction(e->{
+                quiz.answer(answer);
+                window.close();
+            });
         }
 
         return answerButtons;

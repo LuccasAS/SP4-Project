@@ -23,7 +23,8 @@ public class HighScoreService {
     public boolean saveScore(int score, GameModeType mode) {
         User user = userService.getCurrentUser();
         if (user == null) {
-            throw new IllegalStateException("Kan ikke gemme en score, når ingen er logget ind");
+            System.out.println("Not logged in!");
+            return false;
         }
 
         int previousBest = highScoreRepository.getBestScoreBlocking(user.id(), mode);

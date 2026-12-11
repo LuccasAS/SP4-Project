@@ -15,13 +15,15 @@ public class GameOverView extends View {
     private static final double BUTTON_WIDTH = 165;
 
     private final Runnable onBack;
+    private final Runnable onRetry;
 
     private Button returnButton;
     private Button tryAgainButton;
     private Scene gameOverScene;
 
-    public GameOverView(Runnable onBack) {
+    public GameOverView(Runnable onBack, Runnable onRetry) {
         this.onBack = onBack;
+        this.onRetry = onRetry;
     }
 
     public Button getReturnButton() { return returnButton; }
@@ -34,7 +36,6 @@ public class GameOverView extends View {
         ImageView gameOverText = createImageView("src/main/resources/UIResources/game over.png");
 
         returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
-        //buttons need action assignment
         tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
 
 
@@ -52,14 +53,12 @@ public class GameOverView extends View {
         return gameOverScene;
     }
 
-    private void gameOverMenu(Stage window) {
+    public void gameOverMenu(Stage window) {
         Scene scene = createScene();
         window.setScene(scene);
         window.setTitle(SceneManager.GAME_NAME);
 
         getReturnButton().setOnAction(e -> onBack.run());
-        getTryAgainButton().setOnAction(e -> {
-            //run game again
-        });
+        getTryAgainButton().setOnAction(e -> onRetry.run());
     }
 }

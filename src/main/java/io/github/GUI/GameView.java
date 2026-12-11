@@ -7,6 +7,7 @@ import io.github.logic.GameMode;
 import io.github.logic.QuizMode;
 import io.github.logic.SnakeRenderer;
 import io.github.model.Question;
+import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
@@ -35,16 +36,39 @@ public class GameView extends Canvas {
     private static final Color DARK_GREEN  = Color.web("#A2D149");
     private static final Color HUD_COLOR_GREEN   = Color.web("#4A752C");
 
-
     private final GameMode gameMode;
     private final GraphicsContext gc = getGraphicsContext2D();
     private final SnakeRenderer renderer;
+    private final Runnable onBack;
+    private final Runnable onRetry;
+    private final Stage window;
+    private final HighScoreService highScoreService;
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
     private long lastTick = 0;
 
-    private QuestionView questionView;
+    public GameView(GameMode gameMode, Runnable onBack, Runnable onRetry, Stage window, HighScoreService highScoreService) {
+        super(gameMode.getBoard().getWidth() * cellSizeFor(gameMode),
+                gameMode.getBoard().getHeight() * cellSizeFor(gameMode) + HUD_HEIGHT);
+        this.gameMode = gameMode;
+        this.cellSize = cellSizeFor(gameMode);
+        this.renderer = new SnakeRenderer(cellSize);
+        this.onBack = onBack;
+        this.onRetry = onRetry;
+        this.window = window;
+        this.highScoreService = highScoreService;
 
+        setFocusTraversable(true);
+        setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case UP -> gameMode.changeDirection(Direction.UP);
+                case DOWN -> gameMode.changeDirection(Direction.DOWN);
+                case LEFT -> gameMode.changeDirection(Direction.LEFT);
+                case RIGHT -> gameMode.changeDirection(Direction.RIGHT);
+            }
+        });
+        draw(1.0);
+    }
 
     /*
      * Logikken (gameMode.tick) kører stadig kun hver TICK_NANOS,
@@ -74,25 +98,6 @@ public class GameView extends Canvas {
         }
     };
 
-    public GameView(GameMode gameMode) {
-        super(gameMode.getBoard().getWidth() * cellSizeFor(gameMode),
-                gameMode.getBoard().getHeight() * cellSizeFor(gameMode) + HUD_HEIGHT);
-        this.gameMode = gameMode;
-        this.cellSize = cellSizeFor(gameMode);
-        this.renderer = new SnakeRenderer(cellSize);
-
-        setFocusTraversable(true);
-        setOnKeyPressed(event -> {
-            switch (event.getCode()) {
-                case UP -> gameMode.changeDirection(Direction.UP);
-                case DOWN -> gameMode.changeDirection(Direction.DOWN);
-                case LEFT -> gameMode.changeDirection(Direction.LEFT);
-                case RIGHT -> gameMode.changeDirection(Direction.RIGHT);
-            }
-        });
-        draw(1.0);
-    }
-
     // Største cellestørrelse hvor hele brættet + HUD kan være i vinduet
     private static int cellSizeFor(GameMode gameMode) {
         int byWidth = View.SCENE_WIDTH / gameMode.getBoard().getWidth();
@@ -111,7 +116,8 @@ public class GameView extends Canvas {
     }
 
     private void askQuestion(QuizMode quiz) {
-
+        QuestionView questionView = new QuestionView(quiz);
+        questionView.display();
         draw(1.0);
         if (!quiz.isGameOver()) start();
     }
@@ -169,9 +175,9 @@ public class GameView extends Canvas {
         gc.fillText(String.valueOf(gameMode.getScore()), 10 + iconSize + 8, HUD_HEIGHT / 2.0);
 
         if (gameMode.isGameOver()) {
-            gc.setTextAlign(TextAlignment.CENTER);
-            gc.fillText("GAME OVER", getWidth() / 2, HUD_HEIGHT + (getHeight() - HUD_HEIGHT) / 2);
-            gc.setTextAlign(TextAlignment.LEFT);
+            highScoreService.saveScore(gameMode.getScore(), gameMode.getType());
+            GameOverView gameOverView = new GameOverView(onBack, onRetry);
+            gameOverView.gameOverMenu(window);
         }
     }
 }

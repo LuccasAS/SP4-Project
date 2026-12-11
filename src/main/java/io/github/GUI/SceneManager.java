@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import io.github.service.UserService;
 import javafx.application.Application;
@@ -14,6 +15,7 @@ public class SceneManager extends Application {
 
     private final UserService userService;
     private final TriviaService triviaService;
+    private final HighScoreService highScoreService;
 
     //gameviews
     private final StartMenuView startMenuView;
@@ -23,9 +25,10 @@ public class SceneManager extends Application {
     private RegisterUserView registerUserView;
     private QuestionManagementView questionManagementView;
 
-    public SceneManager(UserService userService, TriviaService triviaService) {
+    public SceneManager(UserService userService, TriviaService triviaService, HighScoreService highScoreService) {
         this.userService = userService;
         this.triviaService = triviaService;
+        this.highScoreService = highScoreService;
         startMenuView = new StartMenuView(this.userService);
     }
 
@@ -42,7 +45,7 @@ public class SceneManager extends Application {
         logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
         highScoreView = new HighScoreView(() -> startMenu(window));
-        gameModeView = new GameModeView(() -> startMenu(window), triviaService);
+        gameModeView = new GameModeView(() -> startMenu(window), triviaService, highScoreService);
         registerUserView = new RegisterUserView(userService,
                 ()-> startMenu(window), ()-> logInView.loginMenu(window));
         questionManagementView = new QuestionManagementView(()->startMenu(window));

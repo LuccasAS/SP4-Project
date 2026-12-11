@@ -6,6 +6,7 @@ import io.github.logic.GameModeType;
 import io.github.logic.QuizMode;
 import io.github.model.Category;
 import io.github.model.Question;
+import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -30,6 +31,7 @@ public class GameModeView extends View {
 
     private Runnable onBack;
     private TriviaService triviaService;
+    private HighScoreService highScoreService;
 
     private ComboBox<GameModeType> gameModeSelector = getGameModes();
     private ComboBox<Difficulty> difficultySelector = getDifficulties();
@@ -40,14 +42,19 @@ public class GameModeView extends View {
     private Button returnButton;
     private Button startButton;
 
-    public GameModeView(Runnable onBack, TriviaService triviaService) {
+    public GameModeView(Runnable onBack, TriviaService triviaService, HighScoreService highScoreService) {
         this.onBack = onBack;
         this.triviaService = triviaService;
+        this.highScoreService = highScoreService;
     }
 
-    public Button getReturnButton() { return returnButton; }
+    public Button getReturnButton() {
+        return returnButton;
+    }
 
-    public Button getStartButton() { return startButton; }
+    public Button getStartButton() {
+        return startButton;
+    }
 
     @Override
     public Scene createScene() {
@@ -62,12 +69,12 @@ public class GameModeView extends View {
         HBox topLayout = new HBox(title);
         topLayout.setAlignment(Pos.CENTER);
 
-        GridPane mainLayout = new GridPane(10,10);
-        mainLayout.add(title, 1,0);
-        mainLayout.add(gameModeSelector, 0,1);
-        mainLayout.add(difficultySelector,0,2);
+        GridPane mainLayout = new GridPane(10, 10);
+        mainLayout.add(title, 1, 0);
+        mainLayout.add(gameModeSelector, 0, 1);
+        mainLayout.add(difficultySelector, 0, 2);
         mainLayout.add(categorySelector, 0, 3);
-        mainLayout.add(startButton, 2,2);
+        mainLayout.add(startButton, 2, 2);
         mainLayout.add(returnButton, 2, 1);
 
         mainLayout.setAlignment(Pos.CENTER);
@@ -79,19 +86,19 @@ public class GameModeView extends View {
         return gameModeScene;
     }
 
-    private ComboBox<GameModeType> getGameModes(){
+    private ComboBox<GameModeType> getGameModes() {
         ComboBox<GameModeType> box = new ComboBox<>();
         box.getItems().addAll(GameModeType.values());
         return box;
     }
 
-    private ComboBox<Difficulty> getDifficulties(){
+    private ComboBox<Difficulty> getDifficulties() {
         ComboBox<Difficulty> box = new ComboBox<>();
         box.getItems().addAll(Difficulty.values());
         return box;
     }
 
-    private ComboBox<Category> getCategories(){
+    private ComboBox<Category> getCategories() {
         ComboBox<Category> box = new ComboBox<>();
         box.getItems().addAll(Category.values());
         return box;
@@ -104,7 +111,7 @@ public class GameModeView extends View {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        GameView view = new GameView(new QuizMode(30, 30, questions));
+        GameView view = new GameView(new QuizMode(25, 20, questions), onBack, () -> gameModeMenu(window), window, highScoreService);
         System.out.println(questions);
         Scene scene = new Scene(new StackPane(view), SCENE_WIDTH, SCENE_HEIGHT);
         window.setTitle(SceneManager.GAME_NAME);
