@@ -6,19 +6,18 @@ import com.zaxxer.hikari.HikariDataSource;
 
 import java.sql.*;
 
+
 public class SQLConnection {
-    private final String username;
-    private final String password;
-    private final String url;
+    private String username;
+    private String password;
+    private String url;
     private final HikariConfig config = new HikariConfig();
     private HikariDataSource ds;
 
-    public SQLConnection(String username, String password, String instanceConnectionName, String database, int poolSize) {
+    public SQLConnection(String username, String password, String host, int port, String database, int poolSize) {
         this.username = username;
         this.password = password;
-        this.url = "jdbc:mysql:///" + database
-                + "?cloudSqlInstance=" + instanceConnectionName
-                + "&socketFactory=com.google.cloud.sql.mysql.SocketFactory";
+        this.url = "jdbc:mysql://" + host + ":" + port + "/" + database;
         setup(poolSize);
     }
 
@@ -33,11 +32,13 @@ public class SQLConnection {
         config.addDataSourceProperty("prepStmtCacheSize", "250");
         config.addDataSourceProperty("prepStmtCacheSqlLimit", "2048");
 
+        config.addDataSourceProperty("terminateOnClose", "false");
+        config.addDataSourceProperty("CharSet", "utf8mb4");
         config.addDataSourceProperty("characterEncoding", "utf8");
         config.addDataSourceProperty("useUnicode", "true");
 
         config.setMaximumPoolSize(poolsize);
-        config.setLeakDetectionThreshold(30000);
+        config.setLeakDetectionThreshold(2000);
         config.setAutoCommit(true);
         ds = new HikariDataSource(config);
     }
@@ -75,9 +76,8 @@ public class SQLConnection {
 
 
     public void execute(String sqlString, Object... args) {
-        Connection con = this.getConnection();
-        if (con == null) return;
         PreparedStatement statement = null;
+        Connection con = this.getConnection();
         try {
             statement = con.prepareStatement(sqlString);
             setArgs(statement, args);
@@ -91,7 +91,6 @@ public class SQLConnection {
 
     public int insert(String sqlString, Object... args) {
         Connection con = this.getConnection();
-        if (con == null) return -1;
         PreparedStatement statement = null;
         ResultSet keys = null;
         try {
@@ -112,7 +111,6 @@ public class SQLConnection {
 
     public void query(String sqlString, RowCallbackHandler rowCallbackHandler, Object... args) {
         Connection con = this.getConnection();
-        if (con == null) return;
         PreparedStatement statement = null;
         ResultSet rs = null;
         try {
