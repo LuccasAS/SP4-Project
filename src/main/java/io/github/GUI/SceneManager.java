@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.service.TriviaService;
 import io.github.service.UserService;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -12,6 +13,7 @@ public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
 
     private final UserService userService;
+    private final TriviaService triviaService;
 
     //gameviews
     private final StartMenuView startMenuView;
@@ -21,8 +23,9 @@ public class SceneManager extends Application {
     private RegisterUserView registerUserView;
     private QuestionManagementView questionManagementView;
 
-    public SceneManager(UserService userService) {
+    public SceneManager(UserService userService, TriviaService triviaService) {
         this.userService = userService;
+        this.triviaService = triviaService;
         startMenuView = new StartMenuView(this.userService);
     }
 
@@ -39,7 +42,7 @@ public class SceneManager extends Application {
         logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
         highScoreView = new HighScoreView(() -> startMenu(window));
-        gameModeView = new GameModeView(() -> startMenu(window));
+        gameModeView = new GameModeView(() -> startMenu(window), triviaService);
         registerUserView = new RegisterUserView(userService,
                 ()-> startMenu(window), ()-> logInView.loginMenu(window));
         questionManagementView = new QuestionManagementView(()->startMenu(window));

@@ -39,8 +39,11 @@ public class StartMenuView extends View{
     public Scene createScene() {
         Label title = new Label(GAME_NAME);
         title.setFont(titleFont);
+        Label user = new Label("Not Logged In");
 
-        Label user = new Label(userService.getCurrentUser().username());
+        if (userService.isLoggedIn()) {
+            user = new Label(userService.getCurrentUser().username());
+        }
 
         buttons = createButtons();
         manageQuestionsButton = createCustomButton("Questions\nManagement",
@@ -71,7 +74,7 @@ public class StartMenuView extends View{
         //left layout (if teacher)
         VBox leftLayout = new VBox(manageQuestionsButton);
         leftLayout.setAlignment(Pos.TOP_CENTER);
-        if (userService.getCurrentUser().isTeacher()){
+        if (userService.isLoggedIn() && userService.getCurrentUser().isTeacher()){
             mainLayout.setLeft(leftLayout);
         }
 

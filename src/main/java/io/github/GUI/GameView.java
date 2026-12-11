@@ -6,9 +6,13 @@ import io.github.logic.Direction;
 import io.github.logic.GameMode;
 import io.github.logic.QuizMode;
 import io.github.logic.SnakeRenderer;
+import io.github.model.Question;
+import io.github.service.TriviaService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.geometry.VPos;
+import javafx.scene.Group;
+import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.TextInputDialog;
@@ -17,6 +21,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.Stage;
+
+import java.util.ArrayList;
 
 public class GameView extends Canvas {
     private static final int CELL_SIZE = 40;
@@ -35,6 +42,9 @@ public class GameView extends Canvas {
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
     private long lastTick = 0;
+
+    private QuestionView questionView;
+
 
     /*
      * Logikken (gameMode.tick) kører stadig kun hver TICK_NANOS,
@@ -92,9 +102,7 @@ public class GameView extends Canvas {
     }
 
     private void askQuestion(QuizMode quiz) {
-        TextInputDialog dialog = new TextInputDialog();
-        //dialog.setHeaderText(quiz.getPendingQuestion().getText());
-        quiz.answer(dialog.showAndWait().orElse(""));
+
         draw(1.0);
         if (!quiz.isGameOver()) start();
     }

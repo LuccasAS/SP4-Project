@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 import javafx.stage.Popup;
 import javafx.stage.Stage;
@@ -103,8 +104,8 @@ public class LogInView extends View {
             Button okButton = createCustomButton("OK", 60, 145, BUTTONBACKGROUND, textFont);
 
             Popup loginStatus = new Popup();
-            loginStatus.getContent().add(showMessage);
-            loginStatus.getContent().add(okButton);
+            HBox layout = new HBox(showMessage, okButton);
+            loginStatus.getContent().add(layout);
 
             okButton.setOnAction(f-> loginStatus.hide());
 

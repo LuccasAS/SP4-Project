@@ -4,14 +4,15 @@ import io.github.model.Question;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class QuizMode extends GameMode {
-    private final ArrayList<Question> questions;
+    private final List<Question> questions;
     private int nextQuestionIndex = 0;
     private Question pendingQuestion;
 
     // Starter et quizspil: tjekker at der er spørgsmål, blander dem og lægger den første frugt ud
-    public QuizMode(int width, int height, ArrayList<Question> questions) {
+    public QuizMode(int width, int height, List<Question> questions) {
         super(width, height);
         if (questions == null || questions.isEmpty()) {
             throw new IllegalArgumentException("QuizMode kræver mindst ét spørgsmål");

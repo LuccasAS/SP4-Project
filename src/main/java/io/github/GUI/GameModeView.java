@@ -3,7 +3,12 @@ package io.github.GUI;
 import io.github.Launcher;
 import io.github.logic.Difficulty;
 import io.github.logic.GameModeType;
+import io.github.logic.QuizMode;
+import io.github.model.Category;
+import io.github.model.Question;
+import io.github.service.TriviaService;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -23,17 +28,21 @@ public class GameModeView extends View {
     private static final double BUTTON_WIDTH = 145;
 
     private Runnable onBack;
-    private Launcher launcher;
+    private TriviaService triviaService;
 
-    private ComboBox<String> gameModeSelector = getGameModes();
-    private ComboBox<String> difficultySelector = getDifficulties();
+    private ComboBox<GameModeType> gameModeSelector = getGameModes();
+    private ComboBox<Difficulty> difficultySelector = getDifficulties();
+    private ComboBox<Category> categorySelector = getCategories();
     private Scene gameModeScene;
     private Font titleFont = loadCustomFont(48);
     private Font textFont = loadCustomFont(18);
     private Button returnButton;
     private Button startButton;
 
-    public GameModeView(Runnable onBack) { this.onBack = onBack; }
+    public GameModeView(Runnable onBack, TriviaService triviaService) {
+        this.onBack = onBack;
+        this.triviaService = triviaService;
+    }
 
     public Button getReturnButton() { return returnButton; }
 
@@ -56,6 +65,7 @@ public class GameModeView extends View {
         mainLayout.add(title, 1,0);
         mainLayout.add(gameModeSelector, 0,1);
         mainLayout.add(difficultySelector,0,2);
+        mainLayout.add(categorySelector, 0, 3);
         mainLayout.add(startButton, 2,2);
         mainLayout.add(returnButton, 2, 1);
 
@@ -68,24 +78,38 @@ public class GameModeView extends View {
         return gameModeScene;
     }
 
-    private ComboBox<String> getGameModes(){
-        ComboBox<String> box = new ComboBox<>();
-        List<String> gameModes = new ArrayList<>();
-        for (GameModeType s : GameModeType.values()){
-            gameModes.add(s.getName());
-        }
-        box.getItems().addAll(gameModes);
+    private ComboBox<GameModeType> getGameModes(){
+        ComboBox<GameModeType> box = new ComboBox<>();
+        box.getItems().addAll(GameModeType.values());
         return box;
     }
 
-    private ComboBox<String> getDifficulties(){
-        ComboBox<String> box = new ComboBox<>();
-        List<String> difficulties = new ArrayList<>();
-        for (Difficulty s : Difficulty.values()){
-            difficulties.add(s.getDifficulty());
-        }
-        box.getItems().addAll(difficulties);
+    private ComboBox<Difficulty> getDifficulties(){
+        ComboBox<Difficulty> box = new ComboBox<>();
+        box.getItems().addAll(Difficulty.values());
         return box;
+    }
+
+    private ComboBox<Category> getCategories(){
+        ComboBox<Category> box = new ComboBox<>();
+        box.getItems().addAll(Category.values());
+        return box;
+    }
+
+    private void createGameScene(Stage window, Difficulty difficulty, Category category) {
+        List<Question> questions;
+        try {
+            questions = triviaService.fetchQuestions(20, difficulty.getDifficulty(), category.getId());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        GameView view = new GameView(new QuizMode(30, 30, questions));
+        System.out.println(questions);
+        Scene scene = new Scene(new Group(view));
+        window.setTitle(SceneManager.GAME_NAME);
+        window.setScene(scene);
+        window.show();
+        view.start();
     }
 
     public void gameModeMenu(Stage window) {
@@ -95,8 +119,10 @@ public class GameModeView extends View {
 
         getReturnButton().setOnAction(e -> onBack.run());
         getStartButton().setOnAction(e -> {
-            //todo: starts game with selected settings
+            Category category = categorySelector.getValue();
+            Difficulty difficulty = difficultySelector.getValue();
 
+            createGameScene(window, difficulty, category);
         });
     }
 }

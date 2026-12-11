@@ -28,13 +28,12 @@ public class QuestionView extends View{
     public List<Button> getAnswerButtons() { return answerButtons; }
 
     //displays pop-up window for question
-    public void display (String title, String category ,String question, List<String> allAnswers){
+    public void display (String category ,String question, List<String> allAnswers){
         Stage window = new Stage(StageStyle.UNDECORATED);
 
         //vindue skal håndteres før man kan gå tilbage til forrige vindue
         window.initModality(Modality.APPLICATION_MODAL);
 
-        window.setTitle(title);
         window.setMinWidth(250);
 
         Label categoryText = new Label(category);
