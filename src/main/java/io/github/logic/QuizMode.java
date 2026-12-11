@@ -10,6 +10,7 @@ public class QuizMode extends GameMode {
     private int nextQuestionIndex = 0;
     private Question pendingQuestion;
 
+    // Starter et quizspil: tjekker at der er spørgsmål, blander dem og lægger den første frugt ud
     public QuizMode(int width, int height, ArrayList<Question> questions) {
         super(width, height);
         if (questions == null || questions.isEmpty()) {
@@ -20,6 +21,7 @@ public class QuizMode extends GameMode {
         spawnItems();
     }
 
+    // Som et normalt skridt, men slangen står stille, mens spilleren skal svare på et spørgsmål
     @Override
     public void tick() {
         if (isWaitingForAnswer()) return;
@@ -27,13 +29,15 @@ public class QuizMode extends GameMode {
     }
 
     @Override
-    public void onItemEaten(Item item) { //
+    public void onItemEaten(Item item) { //Når slangen spiser en frugt, vælges det næste spørgsmål, som spilleren skal svare på
         pendingQuestion = questions.get(nextQuestionIndex);
         nextQuestionIndex = (nextQuestionIndex + 1) % questions.size();
     }
 
+    // Fortæller om spillet venter på, at spilleren svarer
     public boolean isWaitingForAnswer() { return pendingQuestion != null; }
 
+    // Giver det spørgsmål, spilleren skal svare på lige nu (null hvis der ikke er noget)
     public Question getPendingQuestion() { return pendingQuestion; }
 
     public void answer(String answer) { //Behandler spillerens svar
@@ -41,7 +45,7 @@ public class QuizMode extends GameMode {
 
         if (pendingQuestion.isCorrect(answer)) {
             snake.grow();
-        } else if (snake.getLength() <= 1) {   //Langen kan ikke være kortere end 1
+        } else if (snake.getLength() <= 2) {   //Slangen kan ikke være kortere end 2
             gameOver = true;
         } else {
             snake.shrink();
@@ -50,6 +54,7 @@ public class QuizMode extends GameMode {
         if (!gameOver) spawnItems();
     }
 
+    // Lægger en ny frugt på et tilfældigt ledigt felt. Er der ingen ledige felter, er spillet slut
     @Override
     public void spawnItems() {
         Cell cell = board.randomFreeCell(snake);
