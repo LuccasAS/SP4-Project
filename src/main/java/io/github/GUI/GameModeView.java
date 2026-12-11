@@ -1,6 +1,5 @@
 package io.github.GUI;
 
-import io.github.Launcher;
 import io.github.logic.Difficulty;
 import io.github.logic.GameModeType;
 import io.github.logic.QuizMode;
@@ -9,7 +8,6 @@ import io.github.model.Question;
 import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
