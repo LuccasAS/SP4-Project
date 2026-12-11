@@ -112,7 +112,6 @@ public class GameModeView extends View {
             throw new RuntimeException(e);
         }
         GameView view = new GameView(new QuizMode(25, 20, questions), onBack, () -> gameModeMenu(window), window, highScoreService);
-        System.out.println(questions);
         Scene scene = new Scene(new StackPane(view), SCENE_WIDTH, SCENE_HEIGHT);
         window.setTitle(SceneManager.GAME_NAME);
         window.setScene(scene);
