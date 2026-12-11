@@ -1,44 +1,73 @@
 package io.github.GUI;
 
-import io.github.logic.*;
+import io.github.logic.Item;
+import io.github.logic.Fruit;
+import io.github.logic.;
+import io.github.logic.Direction;
+import io.github.logic.GameMode;
+import io.github.logic.QuizMode;
+import io.github.logic.SnakeRenderer;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
+import javafx.geometry.VPos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
-/** Tegner spillet og kører det. Kan lægges direkte ind i en Scene eller et layout. */
 public class GameView extends Canvas {
-    private static final int CELL_SIZE = 25;
-    private static final long TICK_NANOS = 150_000_000L;   // 150 ms pr. skridt
+    private static final int CELL_SIZE = 40;
+    private static final int HUD_HEIGHT = 50;                // højden på bjælken i toppen
+    private static final long TICK_NANOS = 150_000_000L;     // 150 ms pr. skridt
+
+    // Farver som i Google Snake
+    private static final Color LIGHT_GREEN = Color.web("#AAD751");
+    private static final Color DARK_GREEN  = Color.web("#A2D149");
+    private static final Color HUD_COLOR_GREEN   = Color.web("#4A752C");
+
 
     private final GameMode gameMode;
     private final GraphicsContext gc = getGraphicsContext2D();
+    private final SnakeRenderer renderer = new SnakeRenderer(CELL_SIZE);
+    private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
+    private long lastTick = 0;
+
+    /*
+     * Logikken (gameMode.tick) kører stadig kun hver TICK_NANOS,
+     * men vi tegner i HVER frame (60+ gange i sekundet) og lader slangen
+     * glide mellem sin gamle og nye position. Det giver en glat bevægelse.
+     */
     private final AnimationTimer loop = new AnimationTimer() {
-        private long lastTick = 0;
-
         @Override
         public void handle(long now) {
-            if (now - lastTick < TICK_NANOS) return;
-            lastTick = now;
+            if (!isPaused() && now - lastTick >= TICK_NANOS) {
+                gameMode.tick();
+                // Ved game over flyttede slangen sig ikke, så animationen skal ikke starte forfra
+                lastTick = gameMode.isGameOver() ? now - TICK_NANOS : now;
+            }
 
-            gameMode.tick();
-            draw();
+            double progress = Math.min(1.0, (now - lastTick) / (double) TICK_NANOS);
+            draw(progress);
 
-            if (gameMode.isGameOver()) {
+            // Stop først når slangen er helt fremme, så den når itemmet før spørgsmålet kommer
+            if (isPaused() && progress >= 1.0) {
                 stop();
-            } else if (gameMode instanceof QuizMode quiz && quiz.isWaitingForAnswer()) {
-                stop();
-                // dialoger må ikke vises midt i en animation, så det sker lige efter
-                Platform.runLater(() -> askQuestion(quiz));
+                if (gameMode instanceof QuizMode quiz && quiz.isWaitingForAnswer()) {
+                    // dialoger må ikke vises midt i en animation, så det sker lige efter
+                    Platform.runLater(() -> askQuestion(quiz));
+                }
             }
         }
     };
 
     public GameView(GameMode gameMode) {
-        super(gameMode.getBoard().getWidth() * CELL_SIZE, gameMode.getBoard().getHeight() * CELL_SIZE);
+        super(gameMode.getBoard().getWidth() * CELL_SIZE,
+                gameMode.getBoard().getHeight() * CELL_SIZE + HUD_HEIGHT);
         this.gameMode = gameMode;
 
         setFocusTraversable(true);
@@ -50,7 +79,7 @@ public class GameView extends Canvas {
                 case RIGHT -> gameMode.changeDirection(Direction.RIGHT);
             }
         });
-        draw();
+        draw(1.0);
     }
 
     public void start() {
@@ -58,32 +87,75 @@ public class GameView extends Canvas {
         requestFocus();   // ellers modtager canvas ikke tastetryk
     }
 
+    private boolean isPaused() {
+        return gameMode.isGameOver()
+                || (gameMode instanceof QuizMode quiz && quiz.isWaitingForAnswer());
+    }
+
     private void askQuestion(QuizMode quiz) {
         TextInputDialog dialog = new TextInputDialog();
         dialog.setHeaderText(quiz.getPendingQuestion().getText());
         quiz.answer(dialog.showAndWait().orElse(""));
-        draw();
+        draw(1.0);
         if (!quiz.isGameOver()) start();
     }
 
-    private void draw() {
-        gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, getWidth(), getHeight());
+    // ---------- tegning ----------
 
-        gc.setFill(Color.RED);
+    private void draw(double progress) {
+        gc.save();
+        gc.translate(0, HUD_HEIGHT);   // brættet tegnes under bjælken
+
+        drawBackground();
+
         for (Item item : gameMode.getBoard().getItems()) {
-            gc.fillOval(item.getCell().getX() * CELL_SIZE, item.getCell().getY() * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+            if (item instanceof Fruit) {
+                renderer.drawFruit(gc, item.getCell());
+            } else {
+                gc.setFill(Color.RED);
+                gc.fillOval(item.getCell().getX() * CELL_SIZE, item.getCell().getY() * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+            }
         }
 
-        gc.setFill(Color.LIMEGREEN);
-        for (Cell cell : gameMode.getSnake().getBody()) {
-            gc.fillRect(cell.getX() * CELL_SIZE, cell.getY() * CELL_SIZE, CELL_SIZE - 1, CELL_SIZE - 1);
+        renderer.drawSnake(gc, gameMode.getSnake(), progress);
+
+        gc.restore();
+
+        drawHud();
+    }
+
+    //Skakbrætmønster i grid
+    private void drawBackground() {
+        int width = gameMode.getBoard().getWidth();
+        int height = gameMode.getBoard().getHeight();
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                gc.setFill((x + y) % 2 == 0 ? LIGHT_GREEN : DARK_GREEN);
+                gc.fillRect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+            }
         }
+    }
+
+    //Øverste bjælke
+    private void drawHud() {
+        gc.setFill(HUD_COLOR_GREEN);
+        gc.fillRect(0, 0, getWidth(), HUD_HEIGHT);
+
+        double iconSize = 36; //Størrelse af ikonet i venstre hjørne
+        double iconY = (HUD_HEIGHT - iconSize) / 2;
+        gc.drawImage(itemIcon, 10, iconY, iconSize, iconSize);
 
         gc.setFill(Color.WHITE);
-        gc.fillText("Score: " + gameMode.getScore(), 5, 15);
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+        gc.setTextBaseline(VPos.CENTER);
+        gc.setTextAlign(TextAlignment.LEFT);
+        gc.fillText(String.valueOf(gameMode.getScore()), 10 + iconSize + 8, HUD_HEIGHT / 2.0);
+
         if (gameMode.isGameOver()) {
-            gc.fillText("GAME OVER", getWidth() / 2 - 30, getHeight() / 2);
+            gc.setTextAlign(TextAlignment.CENTER);
+            gc.fillText("GAME OVER", getWidth() / 2, HUD_HEIGHT + (getHeight() - HUD_HEIGHT) / 2);
+            gc.setTextAlign(TextAlignment.LEFT);
         }
     }
 }
