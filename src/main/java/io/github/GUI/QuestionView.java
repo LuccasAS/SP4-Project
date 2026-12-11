@@ -23,8 +23,7 @@ public class QuestionView extends View{
     private final Font titleFont = loadCustomFont(24);
     private final Font textFont = loadCustomFont(16);
 
-    public QuestionView() {
-    }
+    public QuestionView() {}
 
     public List<Button> getAnswerButtons() { return answerButtons; }
 

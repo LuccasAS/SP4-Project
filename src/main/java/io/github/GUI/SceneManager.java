@@ -19,7 +19,6 @@ public class SceneManager extends Application {
     private HighScoreView highScoreView;
     private GameOverView gameOverView;
     private GameModeView gameModeView;
-    private Launcher gameLauncher;
     private LogInView logInView;
     private RegisterUserView registerUserView;
     private QuestionManagementView questionManagementView;

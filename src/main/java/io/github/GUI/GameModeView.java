@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.Launcher;
 import io.github.logic.Difficulty;
 import io.github.logic.GameModeType;
 import javafx.geometry.Pos;
@@ -94,6 +95,7 @@ public class GameModeView extends View {
         getReturnButton().setOnAction(e -> onBack.run());
         getStartButton().setOnAction(e -> {
             //todo: starts game with selected settings
+
         });
     }
 }
