@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.service.UserService;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -14,30 +15,36 @@ import static io.github.GUI.SceneManager.GAME_NAME;
 
 
 public class StartMenuView extends View{
-    private static final int BUTTON_HEIGHT = 160;
-    private static final int BUTTON_WIDTH = 330;
+    private static final int BUTTON_HEIGHT = 80;
+    private static final int BUTTON_WIDTH = 165;
     private static final int VBOX_SPACING = 10;
 
     private List<Button> buttons;
-    private Font font = loadCustomFont(52);
+    private Button manageQuestionsButton;
+    private final Font titleFont = loadCustomFont(48);
+    private final Font buttonFont = loadCustomFont(32);
     private Scene mainMenuScene;
 
-    public StartMenuView() {
+    private final UserService userService;
 
+    public StartMenuView(UserService userService) {
+        this.userService = userService;
     }
 
-    public List<Button> getButtons() {
-        return buttons;
-    }
+    public List<Button> getButtons() { return buttons; }
+
+    public Button getManageQuestionsButton() { return manageQuestionsButton; }
 
     @Override
     public Scene createScene() {
-        // todo: create buttons for main menu items, title label, username label, right column if teacher?
-        // todo: pull from enum
         Label title = new Label(GAME_NAME);
-        title.setFont(font);
+        title.setFont(titleFont);
+
+        Label user = new Label(userService.getCurrentUser().username());
 
         buttons = createButtons();
+        manageQuestionsButton = createCustomButton("Questions\nManagement",
+                BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, buttonFont);
 
         //buttons layout center
         VBox centerLayout = new VBox(VBOX_SPACING);
@@ -54,15 +61,29 @@ public class StartMenuView extends View{
         mainLayout.setTop(topLayout);
         mainLayout.setBackground(BACKGROUND);
 
+        //right layout (username)
+        VBox rightLayout = new VBox(user);
+        rightLayout.setAlignment(Pos.TOP_CENTER);
+        if (userService.isLoggedIn()){
+            mainLayout.setRight(rightLayout);
+        }
+
+        //left layout (if teacher)
+        VBox leftLayout = new VBox(manageQuestionsButton);
+        leftLayout.setAlignment(Pos.TOP_CENTER);
+        if (userService.getCurrentUser().isTeacher()){
+            mainLayout.setLeft(leftLayout);
+        }
+
         mainMenuScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
         return mainMenuScene;
     }
 
     private List<Button> createButtons(){
         List<Button> buttons = new ArrayList<>();
-        Background buttonBackground = createButtonBackground(BUTTON_PICTURE_GENERAL);
         for (StartMenuOptions s : StartMenuOptions.values()){
-            Button b = createCustomButton(s.getText(), BUTTON_HEIGHT,BUTTON_WIDTH, buttonBackground,font);
+            Button b = createCustomButton(s.getText(),
+                    BUTTON_HEIGHT,BUTTON_WIDTH, BUTTONBACKGROUND, buttonFont);
             buttons.add(b);
         }
         return buttons;

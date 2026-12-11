@@ -6,21 +6,27 @@ import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 public class GameOverView extends View {
+    //TODO: game is launched again if user chooses to do so with try again button
+
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
 
-    Button returnButton;
-    Button tryAgainButton;
-    Scene gameOverScene;
+    private final Runnable onBack;
 
-    public GameOverView() {
+    private Button returnButton;
+    private Button tryAgainButton;
+    private Scene gameOverScene;
+
+    public GameOverView(Runnable onBack) {
+        this.onBack = onBack;
     }
 
-    public Button getReturnButton() {
-        return returnButton;
-    }
+    public Button getReturnButton() { return returnButton; }
+
+    public Button getTryAgainButton() { return tryAgainButton; }
 
     @Override
     public Scene createScene() {
@@ -44,5 +50,16 @@ public class GameOverView extends View {
 
         gameOverScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
         return gameOverScene;
+    }
+
+    private void gameOverMenu(Stage window) {
+        Scene scene = createScene();
+        window.setScene(scene);
+        window.setTitle(SceneManager.GAME_NAME);
+
+        getReturnButton().setOnAction(e -> onBack.run());
+        getTryAgainButton().setOnAction(e -> {
+            //run game again
+        });
     }
 }

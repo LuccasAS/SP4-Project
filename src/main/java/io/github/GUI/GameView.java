@@ -60,7 +60,7 @@ public class GameView extends Canvas {
 
     private void askQuestion(QuizMode quiz) {
         TextInputDialog dialog = new TextInputDialog();
-        dialog.setHeaderText(quiz.getPendingQuestion().getText());
+        //dialog.setHeaderText(quiz.getPendingQuestion().getText());
         quiz.answer(dialog.showAndWait().orElse(""));
         draw();
         if (!quiz.isGameOver()) start();

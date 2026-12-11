@@ -1,5 +1,6 @@
 package io.github.GUI;
 
+import io.github.service.UserService;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -9,56 +10,49 @@ import java.util.List;
 
 public class SceneManager extends Application {
     public static final String GAME_NAME = "QUIZZICAL SNAKES";
-    StartMenuView startMenuView = new StartMenuView();
-    View highScoreView = new HighScoreView();
-    View gameOverView = new GameOverView();
-    View gameModeView = new GameModeView();
-    public static Scene currentScene;
 
-    public SceneManager() {
-    }
+    private final UserService userService;
 
-    public static void setCurrentScene(Scene scene) {
-        currentScene = scene;
+    //gameviews
+    private final StartMenuView startMenuView;
+    private HighScoreView highScoreView;
+    private GameModeView gameModeView;
+    private LogInView logInView;
+    private RegisterUserView registerUserView;
+    private QuestionManagementView questionManagementView;
+
+    public SceneManager(UserService userService) {
+        this.userService = userService;
+        startMenuView = new StartMenuView(this.userService);
     }
 
     @Override
-    public void start(Stage window) throws Exception {
-        //test
-        setCurrentScene(startMenuView.createScene());
-
-        //todo: all buttons are assigned here, buttons are made class variables?
-
-
-        /*ArrayList<String> test = new ArrayList<>();
-        test.add("bshfgdsjka");
-        test.add("sjhdgjh");
-        test.add("another one?");
-        QuestionView.display("BHFBDH", "Bo", "JSDGKAS", test);*/
-
-
-        window.setScene(currentScene);
-        window.setTitle(GAME_NAME);
-        window.show();
-
+    public void start(Stage window) {
+        startMenu(window);
     }
 
     private void startMenu(Stage window) {
         Scene scene = startMenuView.createScene();
-        setCurrentScene(scene);
-        window.setScene(currentScene);
+        window.setScene(scene);
         window.setTitle(GAME_NAME);
 
+        logInView = new LogInView(userService,
+                () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
+        highScoreView = new HighScoreView(() -> startMenu(window));
+        gameModeView = new GameModeView(() -> startMenu(window));
+        registerUserView = new RegisterUserView(userService,
+                ()-> startMenu(window), ()-> logInView.loginMenu(window));
+        questionManagementView = new QuestionManagementView(()->startMenu(window));
+
         List<Button> buttons = startMenuView.getButtons();
-        buttons.get(0).setOnAction(e->{
+        buttons.get(0).setOnAction(e -> gameModeView.gameModeMenu(window));
+        buttons.get(1).setOnAction(e -> highScoreView.highScoreMenu(window));
+        buttons.get(2).setOnAction(e -> logInView.loginMenu(window));
+        buttons.get(3).setOnAction(e -> window.close());
 
-        });
-        buttons.get(1).setOnAction(e->{
+        startMenuView.getManageQuestionsButton().setOnAction(e-> questionManagementView.createScene());
 
-        });
-        buttons.get(2).setOnAction(e->{
-
-        });
         window.show();
     }
+
 }
