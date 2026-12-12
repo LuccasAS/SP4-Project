@@ -65,10 +65,8 @@ public class StartMenuView extends View{
 
         //right layout (username)
         VBox rightLayout = new VBox(user);
-        rightLayout.setAlignment(Pos.TOP_CENTER);
-        if (userService.isLoggedIn()){
-            mainLayout.setRight(rightLayout);
-        }
+        rightLayout.setAlignment(Pos.TOP_LEFT);
+        mainLayout.setRight(rightLayout);
 
         //left layout (if teacher)
         VBox leftLayout = new VBox(manageQuestionsButton);

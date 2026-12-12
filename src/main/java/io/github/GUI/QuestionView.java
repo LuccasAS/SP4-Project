@@ -21,7 +21,7 @@ public class QuestionView extends View{
 
     private List<Button> answerButtons;
     private final Font titleFont = loadCustomFont(24);
-    private final Font textFont = loadCustomFont(16);
+    private final Font textFont = loadCustomFont(14);
 
     private final QuizMode quiz;
 
