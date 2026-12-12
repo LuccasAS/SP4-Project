@@ -14,12 +14,15 @@ import java.io.FileNotFoundException;
 
 public abstract class View {
     public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1pressed.png";
+    public static final String BACKGROUND_PICTURE_LIBRARY = "src/main/resources/UIResources/library no snake.png";
+    public static final String BACKGROUND_WITH_SNAKE = "src/main/resources/UIResources/LIBWITHSNAKE.png";
+    public static final String TITLE_IMAGE = "src/main/resources/UIResources/title.png";
     public static final int SCENE_WIDTH = 1600;
     public static final int SCENE_HEIGHT = 980;
     public static final int GRID_HGAP = 10;
     public static final int GRID_VGAP = 10;
-    public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
-    public static final Background BUTTONBACKGROUND = createButtonBackground(BUTTON_PICTURE_GENERAL);
+    public static final Background BACKGROUND = createBackground(BACKGROUND_WITH_SNAKE);
+    public static final Background BUTTONBACKGROUND = createBackground(BUTTON_PICTURE_GENERAL);
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
@@ -35,7 +38,7 @@ public abstract class View {
         return button;
     }
 
-    public static Background createButtonBackground(String path){
+    public static Background createBackground(String path){
         FileInputStream input = null;
         try {
             input = new FileInputStream(path);

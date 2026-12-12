@@ -67,7 +67,7 @@ public class QuestionView extends View{
 
         for (String answer : allAnswers) {
             Button button = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
-                    createButtonBackground(BUTTON_PICTURE_GENERAL),
+                    createBackground(BUTTON_PICTURE_GENERAL),
                     textFont);
             answerButtons.add(button);
             button.setOnAction(e->{

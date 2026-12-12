@@ -30,7 +30,7 @@ public class GameOverView extends View {
     @Override
     public Scene createScene() {
         Font font = loadCustomFont(28);
-        ImageView gameOverText = createImageView("src/main/resources/UIResources/game over.png");
+        ImageView gameOverText = createImageView("src/main/resources/UIResources/gameoverresize.png");
 
         returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
         tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);

@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 
@@ -21,9 +22,8 @@ public class StartMenuView extends View{
 
     private List<Button> buttons;
     private Button manageQuestionsButton;
-    private final Font titleFont = loadCustomFont(48);
-    private final Font buttonFont = loadCustomFont(32);
-    private Scene mainMenuScene;
+    private final Font titleFont = loadCustomFont(42);
+    private final Font buttonFont = loadCustomFont(28);
 
     private final UserService userService;
 
@@ -37,8 +37,7 @@ public class StartMenuView extends View{
 
     @Override
     public Scene createScene() {
-        Label title = new Label(GAME_NAME);
-        title.setFont(titleFont);
+        ImageView title = createImageView(TITLE_IMAGE);
         Label user = new Label("Not Logged In");
 
         if (userService.isLoggedIn()) {
@@ -78,8 +77,7 @@ public class StartMenuView extends View{
             mainLayout.setLeft(leftLayout);
         }
 
-        mainMenuScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return mainMenuScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     private List<Button> createButtons(){

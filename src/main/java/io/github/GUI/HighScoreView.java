@@ -7,7 +7,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
@@ -42,7 +41,7 @@ public class HighScoreView extends View {
         title.setFont(titleFont);
 
         returnButton = createCustomButton("Return", 80, 165,
-                createButtonBackground(BUTTON_PICTURE_GENERAL), textFont);
+                createBackground(BUTTON_PICTURE_GENERAL), textFont);
 
 
         //todo: arrange layout, looks ass but this works
