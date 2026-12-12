@@ -18,6 +18,7 @@ import java.util.List;
 public class QuestionView extends View{
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
+    private static final int ANSWER_WIDTH = 15;
 
     private List<Button> answerButtons;
     private final Font titleFont = loadCustomFont(24);
@@ -54,7 +55,7 @@ public class QuestionView extends View{
             layout.getChildren().add(b);
         }
         layout.setAlignment(Pos.CENTER);
-        layout.setBackground(BACKGROUND);
+        layout.setBackground(BACKGROUND_COLOR);
 
         Scene scene = new Scene(layout);
 
@@ -66,7 +67,7 @@ public class QuestionView extends View{
         List<Button> answerButtons = new ArrayList<>();
 
         for (String answer : allAnswers) {
-            Button button = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
+            Button button = createCustomButton(formatAnswer(answer), BUTTON_HEIGHT, BUTTON_WIDTH,
                     createBackground(BUTTON_PICTURE_GENERAL),
                     textFont);
             answerButtons.add(button);
@@ -75,8 +76,20 @@ public class QuestionView extends View{
                 window.close();
             });
         }
-
         return answerButtons;
+    }
+
+    private String formatAnswer(String answer){
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < answer.length(); i++){
+            if (i > 0 && i % QuestionView.ANSWER_WIDTH == 0){
+                result.append(System.lineSeparator());
+            }
+            result.append(answer.charAt(i));
+        }
+
+        return result.toString();
     }
 
 }

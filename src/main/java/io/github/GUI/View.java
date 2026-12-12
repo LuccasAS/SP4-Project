@@ -23,6 +23,7 @@ public abstract class View {
     public static final int GRID_VGAP = 10;
     public static final Background BACKGROUND = createBackground(BACKGROUND_WITH_SNAKE);
     public static final Background BUTTONBACKGROUND = createBackground(BUTTON_PICTURE_GENERAL);
+    public static final Background BACKGROUND_COLOR = new Background(new BackgroundFill(Color.DARKOLIVEGREEN, CornerRadii.EMPTY, Insets.EMPTY));
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
