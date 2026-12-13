@@ -58,6 +58,8 @@ public class HighScoreView extends View {
         ArrayList<HighScore> highScores = highScoreService.getLeaderboard(GameModeType.QUIZ);
         for (int i = 0; i < highScores.size(); i++){
             Label line = new Label(highScores.get(i).toString());
+            line.setTextFill(TEXT_COLOR);
+            line.setFont(textFont);
             leaderBoard.add(line, 0, i);
         }
         leaderBoard.setBackground(BACKGROUND_COLOR);

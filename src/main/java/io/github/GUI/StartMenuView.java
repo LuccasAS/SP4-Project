@@ -44,38 +44,31 @@ public class StartMenuView extends View{
 
         if (userService.isLoggedIn()) {
             user = new Label(userService.getCurrentUser().username());
+            user.setFont(textFont);
+            user.setTextFill(TEXT_COLOR);
         }
 
         buttons = createButtons();
         manageQuestionsButton = createCustomButton("Questions\nManagement",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, buttonFont);
 
-        //buttons layout center
-        VBox centerLayout = new VBox(VBOX_SPACING);
-        centerLayout.getChildren().addAll(buttons);
-        centerLayout.setAlignment(Pos.CENTER);
-
-        //title Layout
-        HBox topLayout = new HBox(title);
-        topLayout.setAlignment(Pos.BOTTOM_CENTER);
-
-        //main layout
-        BorderPane mainLayout = new BorderPane();
-        mainLayout.setCenter(centerLayout);
-        mainLayout.setTop(topLayout);
-        mainLayout.setBackground(BACKGROUND);
-
-        //right layout (username)
-        VBox rightLayout = new VBox(user);
-        rightLayout.setAlignment(Pos.TOP_LEFT);
-        mainLayout.setRight(rightLayout);
-
-        //left layout (if teacher)
-        VBox leftLayout = new VBox(manageQuestionsButton);
-        leftLayout.setAlignment(Pos.TOP_CENTER);
+        GridPane topLayout = new GridPane(GRID_HGAP, GRID_VGAP);
+        topLayout.add(title, 1,0);
+        topLayout.add(user, 2, 0);
         if (userService.isLoggedIn() && userService.getCurrentUser().isTeacher()){
-            mainLayout.setLeft(leftLayout);
+            topLayout.add(manageQuestionsButton, 0, 0);
         }
+        topLayout.setAlignment(Pos.CENTER);
+
+        VBox buttonLayout = new VBox(VBOX_SPACING);
+        buttonLayout.getChildren().addAll(buttons);
+        buttonLayout.setAlignment(Pos.TOP_CENTER);
+
+        BorderPane mainLayout = new BorderPane();
+        mainLayout.setTop(topLayout);
+        mainLayout.setCenter(buttonLayout);
+
+        mainLayout.setBackground(BACKGROUND);
 
         return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }

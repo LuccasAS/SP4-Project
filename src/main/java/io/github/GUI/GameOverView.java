@@ -1,8 +1,11 @@
 package io.github.GUI;
 
+import io.github.service.HighScoreService;
+import io.github.service.UserService;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
@@ -14,13 +17,15 @@ public class GameOverView extends View {
 
     private final Runnable onBack;
     private final Runnable onRetry;
+    private final HighScoreService highScoreService;
 
     private Button returnButton;
     private Button tryAgainButton;
 
-    public GameOverView(Runnable onBack, Runnable onRetry) {
+    public GameOverView(Runnable onBack, Runnable onRetry, HighScoreService highScoreService) {
         this.onBack = onBack;
         this.onRetry = onRetry;
+        this.highScoreService = highScoreService;
     }
 
     public Button getReturnButton() { return returnButton; }
@@ -35,6 +40,8 @@ public class GameOverView extends View {
         returnButton = createCustomButton("Return", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
         tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
 
+        //todo: show new high score
+        //Label score = new Label();
 
         GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.setAlignment(Pos.CENTER);
