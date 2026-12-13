@@ -22,7 +22,6 @@ public class StartMenuView extends View{
 
     private List<Button> buttons;
     private Button manageQuestionsButton;
-    private final Font titleFont = loadCustomFont(42);
     private final Font buttonFont = loadCustomFont(28);
 
     private final UserService userService;

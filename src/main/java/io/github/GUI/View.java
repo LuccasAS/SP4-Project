@@ -22,8 +22,9 @@ public abstract class View {
     public static final int GRID_HGAP = 10;
     public static final int GRID_VGAP = 10;
     public static final Background BACKGROUND = createBackground(BACKGROUND_WITH_SNAKE);
+    public static final Background BACKGROUND_NO_SNAKE = createBackground(BACKGROUND_PICTURE_LIBRARY);
     public static final Background BUTTONBACKGROUND = createBackground(BUTTON_PICTURE_GENERAL);
-    public static final Background BACKGROUND_COLOR = new Background(new BackgroundFill(Color.DARKOLIVEGREEN, CornerRadii.EMPTY, Insets.EMPTY));
+    public static final Background BACKGROUND_COLOR = new Background(new BackgroundFill(Color.rgb(94,94,50), CornerRadii.EMPTY, Insets.EMPTY));
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
@@ -77,7 +78,6 @@ public abstract class View {
             System.out.println(e.getMessage());
         }
         Image i = new Image(input);
-        ImageView iw = new ImageView(i);
-        return iw;
+        return new ImageView(i);
     }
 }

@@ -36,11 +36,9 @@ public class GameOverView extends View {
         tryAgainButton = createCustomButton("Try Again", BUTTON_HEIGHT, BUTTON_WIDTH,BUTTONBACKGROUND,font);
 
 
-        GridPane mainLayout = new GridPane();
-        mainLayout.setHgap(10);
-        mainLayout.setVgap(10);
+        GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.setAlignment(Pos.CENTER);
-        mainLayout.setBackground(BACKGROUND);
+        mainLayout.setBackground(BACKGROUND_NO_SNAKE);
 
         mainLayout.add(gameOverText, 1,1);
         mainLayout.add(tryAgainButton, 0,2);

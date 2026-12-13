@@ -64,7 +64,7 @@ public class GameModeView extends View {
         HBox topLayout = new HBox(title);
         topLayout.setAlignment(Pos.CENTER);
 
-        GridPane mainLayout = new GridPane(10, 10);
+        GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.add(title, 1, 0);
         mainLayout.add(gameModeSelector, 0, 1);
         mainLayout.add(difficultySelector, 0, 2);

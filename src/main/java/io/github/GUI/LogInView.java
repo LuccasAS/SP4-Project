@@ -81,7 +81,7 @@ public class LogInView extends View {
         //mainLayout.add(showMessage, 2,1);
 
         mainLayout.setAlignment(Pos.CENTER);
-        mainLayout.setBackground(BACKGROUND);
+        mainLayout.setBackground(BACKGROUND_NO_SNAKE);
 
         logInScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
         return logInScene;

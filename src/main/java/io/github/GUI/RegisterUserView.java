@@ -20,15 +20,14 @@ public class RegisterUserView extends View{
     private final Runnable onBack;
     private final Runnable onSuccess;
 
-    private Font titleFont = loadCustomFont(52);
-    private Font textFont = loadCustomFont(18);
+    private final Font titleFont = loadCustomFont(52);
+    private final Font textFont = loadCustomFont(18);
     private TextField userNameField;
     private TextField passwordField;
     private TextField repeatPasswordField;
     private Label showMessage;
     private Button returnButton;
     private Button registerButton;
-    private Scene registerUserScene;
 
     public RegisterUserView(UserService userService, Runnable onBack, Runnable onSuccess) {
         this.userService = userService;
@@ -86,10 +85,9 @@ public class RegisterUserView extends View{
         mainLayout.add(returnButton, 2, 0);
 
         mainLayout.setAlignment(Pos.CENTER);
-        mainLayout.setBackground(BACKGROUND);
+        mainLayout.setBackground(BACKGROUND_NO_SNAKE);
 
-        registerUserScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return registerUserScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     public void registerUserMenu(Stage window) {
@@ -108,7 +106,7 @@ public class RegisterUserView extends View{
             showMessage = new Label(result.getMessage());
             showMessage.setFont(textFont);
             Button okButton = createCustomButton("OK", 60, 145, BUTTONBACKGROUND, textFont);
-
+            //todo: fix popup
             Popup registrationStatus = new Popup();
             registrationStatus.getContent().add(showMessage);
             registrationStatus.getContent().add(okButton);
