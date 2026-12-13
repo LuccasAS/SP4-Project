@@ -22,7 +22,8 @@ public class StartMenuView extends View{
 
     private List<Button> buttons;
     private Button manageQuestionsButton;
-    private final Font buttonFont = loadCustomFont(28);
+    private final Font buttonFont = loadCustomFont(24);
+    private final Font textFont = loadCustomFont(30);
 
     private final UserService userService;
 
@@ -38,6 +39,8 @@ public class StartMenuView extends View{
     public Scene createScene() {
         ImageView title = createImageView(TITLE_IMAGE);
         Label user = new Label("Not Logged In");
+        user.setFont(textFont);
+        user.setTextFill(TEXT_COLOR);
 
         if (userService.isLoggedIn()) {
             user = new Label(userService.getCurrentUser().username());

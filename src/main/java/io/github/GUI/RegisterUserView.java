@@ -13,6 +13,7 @@ import javafx.stage.Popup;
 import javafx.stage.Stage;
 
 public class RegisterUserView extends View{
+    //todo: add isTeacher
     private static final int BUTTON_HEIGHT = 60;
     private static final int BUTTON_WIDTH = 145;
 
