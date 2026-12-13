@@ -43,9 +43,11 @@ public class QuestionView extends View{
 
         Label categoryText = new Label(question.category);
         categoryText.setFont(textFont);
+        categoryText.setTextFill(TEXT_COLOR);
 
         Label questionText = new Label(question.question);
         questionText.setFont(titleFont);
+        categoryText.setTextFill(TEXT_COLOR);
 
         answerButtons = createButtons(question.getAllAnswers(), window);
 

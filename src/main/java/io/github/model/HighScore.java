@@ -11,6 +11,6 @@ public record HighScore(String username, int score, GameModeType mode, LocalDate
     @NotNull
     @Override
     public String toString() {
-        return username + ", " + score + " Gamemode: " + mode;
+        return username + " | Score: " + score + " Gamemode: " + mode;
     }
 }

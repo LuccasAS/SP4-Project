@@ -55,27 +55,36 @@ public class GameModeView extends View {
     public Scene createScene() {
         Label title = new Label("CHOOSE GAMEMODE");
         title.setFont(titleFont);
+        title.setTextFill(TEXT_COLOR);
+
+        ArrayList<Label> labels = new ArrayList<>();
+        labels.add(new Label("Mode"));
+        labels.add(new Label("Difficulty"));
+        labels.add(new Label("Category"));
+
+        for (Label l : labels){
+            l.setFont(textFont);
+            l.setTextFill(TEXT_COLOR);
+        }
 
         returnButton = createCustomButton("Return",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
         startButton = createCustomButton("Start",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
 
-        HBox topLayout = new HBox(title);
-        topLayout.setAlignment(Pos.CENTER);
-
         GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.add(title, 1, 0);
-        mainLayout.add(gameModeSelector, 0, 1);
-        mainLayout.add(difficultySelector, 0, 2);
-        mainLayout.add(categorySelector, 0, 3);
-        mainLayout.add(startButton, 2, 2);
-        mainLayout.add(returnButton, 2, 1);
+        mainLayout.add(labels.get(0), 0, 1);
+        mainLayout.add(labels.get(1), 0,2);
+        mainLayout.add(labels.get(2),0,3);
+        mainLayout.add(gameModeSelector, 1, 1);
+        mainLayout.add(difficultySelector, 1, 2);
+        mainLayout.add(categorySelector, 1, 3);
+        mainLayout.add(startButton, 2, 3);
+        mainLayout.add(returnButton, 2, 0);
 
         mainLayout.setAlignment(Pos.CENTER);
-
-
-        mainLayout.setBackground(BACKGROUND);
+        mainLayout.setBackground(BACKGROUND_COLOR);
 
         return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }

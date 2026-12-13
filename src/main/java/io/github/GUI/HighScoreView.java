@@ -22,7 +22,7 @@ public class HighScoreView extends View {
     private final Font textFont = loadCustomFont(24);
     private final HighScoreService highScoreService;
 
-    private Runnable onBack;
+    private final Runnable onBack;
 
     public HighScoreView(Runnable onBack, HighScoreService highScoreService) {
         this.onBack = onBack;
@@ -37,13 +37,14 @@ public class HighScoreView extends View {
 
         Label title = new Label("LEADERBOARD");
         title.setFont(titleFont);
+        title.setTextFill(TEXT_COLOR);
 
         returnButton = createCustomButton("Return", 80, 165,
                 createBackground(BUTTON_PICTURE_GENERAL), textFont);
 
         GridPane mainLayout = new GridPane(GRID_HGAP,GRID_VGAP);
 
-        mainLayout.add(title , 1,0);
+        mainLayout.add(title , 0,0);
         mainLayout.add(leaderBoard, 0, 1);
         mainLayout.add(returnButton, 2, 1);
         mainLayout.setAlignment(Pos.TOP_CENTER);
@@ -57,7 +58,7 @@ public class HighScoreView extends View {
         leaderBoard = new GridPane();
         ArrayList<HighScore> highScores = highScoreService.getLeaderboard(GameModeType.QUIZ);
         for (int i = 0; i < highScores.size(); i++){
-            Label line = new Label(highScores.get(i).toString());
+            Label line = new Label((i+1) + ". " + highScores.get(i).toString());
             line.setTextFill(TEXT_COLOR);
             line.setFont(textFont);
             leaderBoard.add(line, 0, i);
