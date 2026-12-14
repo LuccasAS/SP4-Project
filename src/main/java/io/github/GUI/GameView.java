@@ -57,7 +57,7 @@ public class GameView extends Canvas {
         this.onRetry = onRetry;
         this.window = window;
         this.highScoreService = highScoreService;
-        currentHighScore = highScoreService.getTopScore(gameMode.getType()).score();
+        currentHighScore = highScoreService.getHighScore(gameMode.getType()).score();
 
         setFocusTraversable(true);
         setOnKeyPressed(event -> {

@@ -20,7 +20,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final HashMap<String, User> users;
-    private User currentUser;
+    private User currentUser = null;
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;

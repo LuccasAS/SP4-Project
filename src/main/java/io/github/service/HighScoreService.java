@@ -10,7 +10,6 @@ import java.util.ArrayList;
 
 public class HighScoreService {
     public static final int LEADERBOARD_SIZE = 10;
-    public static final int USER_SCORES_SIZE = 5;
 
     private final HighScoreRepository highScoreRepository;
     private final UserService userService;
@@ -35,9 +34,9 @@ public class HighScoreService {
         return highScoreRepository.getTopBlocking(mode, LEADERBOARD_SIZE);
     }
 
-    public HighScore getTopScore(GameModeType mode) {
+    public HighScore getHighScore(GameModeType mode) {
         User user = userService.getCurrentUser();
-        if (user == null) {
+        if (user == null || mode == null) {
             return null;
         }
         return highScoreRepository.getForUserBlocking(user.id(), mode, 1).getFirst();
