@@ -13,7 +13,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -28,6 +27,7 @@ public class GameModeView extends View {
     private final Runnable onBack;
     private final TriviaService triviaService;
     private final HighScoreService highScoreService;
+    private final QuestionSelectorView questionSelectorView;
 
     private final ComboBox<GameModeType> gameModeSelector = getGameModes();
     private final ComboBox<Difficulty> difficultySelector = getDifficulties();
@@ -37,10 +37,11 @@ public class GameModeView extends View {
     private Button returnButton;
     private Button startButton;
 
-    public GameModeView(Runnable onBack, TriviaService triviaService, HighScoreService highScoreService) {
+    public GameModeView(Runnable onBack, TriviaService triviaService, HighScoreService highScoreService, QuestionSelectorView questionSelectorView) {
         this.onBack = onBack;
         this.triviaService = triviaService;
         this.highScoreService = highScoreService;
+        this.questionSelectorView = questionSelectorView;
     }
 
     public Button getReturnButton() {
@@ -62,7 +63,7 @@ public class GameModeView extends View {
         labels.add(new Label("Difficulty"));
         labels.add(new Label("Category"));
 
-        for (Label l : labels){
+        for (Label l : labels) {
             l.setFont(textFont);
             l.setTextFill(TEXT_COLOR);
         }
@@ -75,8 +76,8 @@ public class GameModeView extends View {
         GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.add(title, 1, 0);
         mainLayout.add(labels.get(0), 0, 1);
-        mainLayout.add(labels.get(1), 0,2);
-        mainLayout.add(labels.get(2),0,3);
+        mainLayout.add(labels.get(1), 0, 2);
+        mainLayout.add(labels.get(2), 0, 3);
         mainLayout.add(gameModeSelector, 1, 1);
         mainLayout.add(difficultySelector, 1, 2);
         mainLayout.add(categorySelector, 1, 3);
@@ -114,7 +115,7 @@ public class GameModeView extends View {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        GameView view = new GameView(new QuizMode(30, 15, questions), onBack, () -> gameModeMenu(window), window, highScoreService);
+        GameView view = new GameView(new QuizMode(30, 15, questions), onBack, () -> gameModeMenu(window), window, highScoreService, questionSelectorView);
         Scene scene = new Scene(new StackPane(view), SCENE_WIDTH, SCENE_HEIGHT);
         window.setTitle(SceneManager.GAME_NAME);
         window.setScene(scene);

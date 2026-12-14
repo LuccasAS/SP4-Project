@@ -24,6 +24,7 @@ public class SceneManager extends Application {
     private LogInView logInView;
     private RegisterUserView registerUserView;
     private QuestionManagementView questionManagementView;
+    private QuestionSelectorView questionSelectorView;
 
     public SceneManager(UserService userService, TriviaService triviaService, HighScoreService highScoreService) {
         this.userService = userService;
@@ -45,7 +46,8 @@ public class SceneManager extends Application {
         logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));
         highScoreView = new HighScoreView(() -> startMenu(window), highScoreService);
-        gameModeView = new GameModeView(() -> startMenu(window), triviaService, highScoreService);
+        questionSelectorView = new QuestionSelectorView(triviaService);
+        gameModeView = new GameModeView(() -> startMenu(window), triviaService, highScoreService,questionSelectorView);
         registerUserView = new RegisterUserView(userService,
                 ()-> startMenu(window), ()-> logInView.loginMenu(window));
         questionManagementView = new QuestionManagementView(()->startMenu(window));

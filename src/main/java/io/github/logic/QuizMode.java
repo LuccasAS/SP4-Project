@@ -9,8 +9,8 @@ import java.util.List;
 
 public class QuizMode extends GameMode {
     private List<Question> questions;
-    private int nextQuestionIndex = 0;
     private Question pendingQuestion;
+    public boolean isWaitingForQuestions = false;
 
     // Starter et quizspil: tjekker at der er spørgsmål, blander dem og lægger den første frugt ud
     public QuizMode(int width, int height, List<Question> questions) {
@@ -19,20 +19,20 @@ public class QuizMode extends GameMode {
             throw new IllegalArgumentException("QuizMode kræver mindst ét spørgsmål");
         }
         setQuestions(questions);
+        spawnItems();
     }
 
 
     // Som et normalt skridt, men slangen står stille, mens spilleren skal svare på et spørgsmål
     @Override
     public void tick() {
-        if (isWaitingForAnswer()) return;
+        if (isWaitingForAnswer() || isWaitingForQuestions) return;
         super.tick();
     }
 
     @Override
     public void onItemEaten(Item item) { //Når slangen spiser en frugt, vælges det næste spørgsmål, som spilleren skal svare på
-        pendingQuestion = questions.get(nextQuestionIndex);
-        nextQuestionIndex = (nextQuestionIndex + 1) % questions.size();
+        pendingQuestion = questions.getFirst();
     }
 
     // Fortæller om spillet venter på, at spilleren svarer
@@ -65,7 +65,6 @@ public class QuizMode extends GameMode {
     public void setQuestions(List<Question> questions) {
         this.questions = new ArrayList<>(questions);
         Collections.shuffle(this.questions);
-        spawnItems();
     }
 
     @Override

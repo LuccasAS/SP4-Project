@@ -2,10 +2,8 @@ package io.github.GUI;
 
 import io.github.logic.Difficulty;
 import io.github.logic.GameMode;
-import io.github.logic.QuizMode;
 import io.github.model.Category;
 import io.github.model.Question;
-import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -14,7 +12,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,14 +40,15 @@ public class QuestionSelectorView extends View {
         return startButton;
     }
 
-    @Override
-    public Scene createScene() {
-        Label title = new Label("CHOOSE GAMEMODE");
+    public void displayScene(GameMode gameMode) {
+        Stage window = new Stage(StageStyle.UNDECORATED);
+        window.initModality(Modality.APPLICATION_MODAL);
+        Label title = new Label("CHOOSE NEW QUESTIONS");
         title.setFont(titleFont);
         title.setTextFill(TEXT_COLOR);
 
+
         ArrayList<Label> labels = new ArrayList<>();
-        labels.add(new Label("Mode"));
         labels.add(new Label("Difficulty"));
         labels.add(new Label("Category"));
 
@@ -61,17 +62,20 @@ public class QuestionSelectorView extends View {
 
         GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.add(title, 1, 0);
-        mainLayout.add(labels.get(0), 0, 1);
-        mainLayout.add(labels.get(1), 0, 2);
-        mainLayout.add(labels.get(2), 0, 3);
+        mainLayout.add(labels.get(0), 0, 2);
+        mainLayout.add(labels.get(1), 0, 3);
         mainLayout.add(difficultySelector, 1, 2);
         mainLayout.add(categorySelector, 1, 3);
         mainLayout.add(startButton, 2, 3);
 
         mainLayout.setAlignment(Pos.CENTER);
         mainLayout.setBackground(BACKGROUND_COLOR);
+        Scene scene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
 
-        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
+        window.setScene(scene);
+        window.setTitle(SceneManager.GAME_NAME);
+        questionSelectorView(window, gameMode);
+        window.showAndWait();
     }
 
     private ComboBox<Difficulty> getDifficulties() {
@@ -87,11 +91,7 @@ public class QuestionSelectorView extends View {
     }
 
 
-    public void questionSelectorView(Stage window, GameMode gameMode) {
-        Scene scene = createScene();
-        window.setScene(scene);
-        window.setTitle(SceneManager.GAME_NAME);
-
+    private void questionSelectorView(Stage window, GameMode gameMode) {
         getStartButton().setOnAction(action -> {
             Category category = categorySelector.getValue();
             Difficulty difficulty = difficultySelector.getValue();
@@ -102,6 +102,7 @@ public class QuestionSelectorView extends View {
                 throw new RuntimeException(e);
             }
             gameMode.setQuestions(questions);
+            window.close();
         });
     }
 }
