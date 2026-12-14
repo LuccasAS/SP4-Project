@@ -35,11 +35,11 @@ public class HighScoreService {
         return highScoreRepository.getTopBlocking(mode, LEADERBOARD_SIZE);
     }
 
-    public ArrayList<HighScore> getMyScores(GameModeType mode) {
+    public HighScore getTopScore(GameModeType mode) {
         User user = userService.getCurrentUser();
         if (user == null) {
-            return new ArrayList<>();
+            return null;
         }
-        return highScoreRepository.getForUserBlocking(user.id(), mode, USER_SCORES_SIZE);
+        return highScoreRepository.getForUserBlocking(user.id(), mode, 1).getFirst();
     }
 }
