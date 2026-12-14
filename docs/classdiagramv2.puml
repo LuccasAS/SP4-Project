@@ -1,0 +1,572 @@
+@startuml
+!pragma layout smetana
+
+skinparam packageStyle rectangle
+skinparam package {
+  BorderColor transparent
+  BackgroundColor transparent
+  FontColor #999999
+  FontSize 18
+}
+
+class Main {
+  - SQLConnection sqlConnection
+  - HighScoreRepository highScoreRepository
+  - UserRepository userRepository
+  - UserService userService
+  - HighScoreService highScoreService
+  - HttpService httpService
+  - TriviaService triviaService
+  - SceneManager sceneManager
+  + void start(Stage window)
+  + {static} void main(String[] args)
+}
+
+package GUI {
+  class SceneManager {
+    + {static} String GAME_NAME
+    - UserService userService
+    - TriviaService triviaService
+    - HighScoreService highScoreService
+    - StartMenuView startMenuView
+    - HighScoreView highScoreView
+    - GameModeView gameModeView
+    - LogInView logInView
+    - RegisterUserView registerUserView
+    - QuestionManagementView questionManagementView
+    - QuestionSelectorView questionSelectorView
+    + SceneManager(UserService userService, TriviaService triviaService, HighScoreService highScoreService)
+    + void start(Stage window)
+    - void startMenu(Stage window)
+  }
+
+  abstract class View {
+    + {static} int SCENE_WIDTH
+    + {static} int SCENE_HEIGHT
+    + Scene createScene()
+    + {static} Button createCustomButton(String text, double height, double width, Background background, Font font)
+    + {static} Background createBackground(String path)
+    + {static} Font loadCustomFont(double size)
+    + {static} ImageView createImageView(String path)
+  }
+
+  class StartMenuView {
+    - UserService userService
+    - List<Button> buttons
+    - Button manageQuestionsButton
+    + StartMenuView(UserService userService)
+    + Scene createScene()
+    + List<Button> getButtons()
+    + Button getManageQuestionsButton()
+    - List<Button> createButtons()
+  }
+
+  enum StartMenuOptions {
+    STARTGAME
+    LEADERBOARD
+    LOGIN
+    EXIT
+    - String text
+    + String getText()
+  }
+
+  class LogInView {
+    - UserService userService
+    - Runnable onBack
+    - Runnable onNewUser
+    - TextField userNameField
+    - TextField passwordField
+    - Label showMessage
+    + LogInView(UserService userService, Runnable onBack, Runnable onNewUser)
+    + Scene createScene()
+    + void loginMenu(Stage window)
+  }
+
+  class RegisterUserView {
+    - UserService userService
+    - Runnable onBack
+    - Runnable onSuccess
+    - TextField userNameField
+    - TextField passwordField
+    - TextField repeatPasswordField
+    - CheckBox isTeacherBox
+    - Label showMessage
+    + RegisterUserView(UserService userService, Runnable onBack, Runnable onSuccess)
+    + Scene createScene()
+    + void registerUserMenu(Stage window)
+  }
+
+  class GameModeView {
+    - Runnable onBack
+    - TriviaService triviaService
+    - HighScoreService highScoreService
+    - QuestionSelectorView questionSelectorView
+    - ComboBox<GameModeType> gameModeSelector
+    - ComboBox<Difficulty> difficultySelector
+    - ComboBox<Category> categorySelector
+    + GameModeView(Runnable onBack, TriviaService triviaService, HighScoreService highScoreService, QuestionSelectorView questionSelectorView)
+    + Scene createScene()
+    + void gameModeMenu(Stage window)
+    - void createGameScene(Stage window, Difficulty difficulty, Category category)
+  }
+
+  class QuestionSelectorView {
+    - TriviaService triviaService
+    - ComboBox<Difficulty> difficultySelector
+    - ComboBox<Category> categorySelector
+    + QuestionSelectorView(TriviaService triviaService)
+    + void displayScene(GameMode gameMode)
+  }
+
+  class GameView {
+    - int cellSize
+    - {static} long TICK_NANOS
+    - GameMode gameMode
+    - SnakeRenderer renderer
+    - HighScoreService highScoreService
+    - QuestionSelectorView questionSelectorView
+    - Runnable onBack
+    - Runnable onRetry
+    - Stage window
+    - int currentHighScore
+    - long lastTick
+    - AnimationTimer loop
+    + GameView(GameMode gameMode, Runnable onBack, Runnable onRetry, Stage window, HighScoreService highScoreService, QuestionSelectorView questionSelectorView)
+    + void start()
+    - boolean isPaused()
+    - void askQuestion(QuizMode quiz)
+    - void draw(double progress)
+    - void drawBackground()
+    - void drawHud()
+  }
+
+  class QuestionView {
+    - QuizMode quiz
+    - List<Button> answerButtons
+    + QuestionView(QuizMode quiz)
+    + void display()
+    - List<Button> createButtons(List<String> allAnswers, Stage window)
+    - String formatAnswer(String answer)
+  }
+
+  class GameOverView {
+    - Runnable onBack
+    - Runnable onRetry
+    - HighScoreService highScoreService
+    + GameOverView(Runnable onBack, Runnable onRetry, HighScoreService highScoreService)
+    + Scene createScene()
+    + void gameOverMenu(Stage window)
+  }
+
+  class HighScoreView {
+    - HighScoreService highScoreService
+    - Runnable onBack
+    - GridPane leaderBoard
+    + HighScoreView(Runnable onBack, HighScoreService highScoreService)
+    + Scene createScene()
+    + GridPane createLeaderboard()
+    + void highScoreMenu(Stage window)
+  }
+
+  class QuestionManagementView {
+    - Runnable onBack
+    - FileChooser fileChooser
+    - Button uploadButton
+    - Button viewTablesButton
+    + QuestionManagementView(Runnable onBack)
+    + Scene createScene()
+    + void setQuestionManagementMenu(Stage window)
+  }
+}
+
+package logic {
+  abstract class GameMode {
+    # Board board
+    # Snake snake
+    # boolean gameOver
+    + GameMode(int width, int height)
+    + void tick()
+    + void changeDirection(Direction d)
+    + {abstract} void onItemEaten(Item item)
+    + {abstract} void spawnItems()
+    + {abstract} GameModeType getType()
+    + {abstract} void setQuestions(List<Question> questions)
+    + {abstract} boolean isQuestionsEmpty()
+    + boolean isGameOver()
+    + int getScore()
+    + Snake getSnake()
+    + Board getBoard()
+  }
+
+  class QuizMode {
+    - List<Question> questions
+    - Question pendingQuestion
+    + boolean isWaitingForQuestions
+    + QuizMode(int width, int height, List<Question> questions)
+    + void tick()
+    + void onItemEaten(Item item)
+    + boolean isWaitingForAnswer()
+    + Question getPendingQuestion()
+    + void answer(String answer)
+    + void setQuestions(List<Question> questions)
+    + boolean isQuestionsEmpty()
+    + void spawnItems()
+    + GameModeType getType()
+  }
+
+  class Board {
+    - int width
+    - int height
+    - ArrayList<Item> items
+    - Random random
+    + Board(int width, int height)
+    + void addItem(Item item)
+    + void removeItem(Item item)
+    + ArrayList<Item> getItems()
+    + boolean isInside(Cell cell)
+    + Item itemAt(Cell cell)
+    + Cell randomFreeCell(Snake snake)
+    + int getWidth()
+    + int getHeight()
+  }
+
+  class Cell <<final>> {
+    - int x
+    - int y
+    + Cell(int x, int y)
+    + int getX()
+    + int getY()
+    + boolean equals(Object o)
+    + int hashCode()
+  }
+
+  class Snake {
+    + {static} int START_LENGTH
+    - ArrayDeque<Cell> body
+    - Direction direction
+    - Direction queuedDirection
+    - Direction previousDirection
+    - int pendingGrowth
+    - Cell previousHead
+    - Cell previousTail
+    + Snake(Cell start)
+    + void move()
+    + void grow()
+    + void shrink()
+    + boolean collidesWith(Cell next)
+    + Cell nextHead()
+    + void setDirection(Direction newDirection)
+    + Direction getDirection()
+    + Cell getHead()
+    + Cell getTail()
+    + boolean occupies(Cell p)
+    + boolean willGrow()
+    + Collection<Cell> getBody()
+    + int getLength()
+  }
+
+  class SnakeRenderer {
+    - int cell
+    + {static} String itemFile
+    - Image head
+    - Image Item
+    - Color bodyColor
+    - double bodyWidth
+    + SnakeRenderer(int cellSize)
+    + void drawFruit(GraphicsContext gc, Cell c)
+    + void drawSnake(GraphicsContext gc, Snake snake, double progress)
+    - double headAngle(Snake snake, double progress)
+  }
+
+  abstract class Item {
+    - Cell cell
+    + Item(Cell cell)
+    + Cell getCell()
+  }
+
+  class Fruit {
+    + Fruit(Cell cell)
+  }
+
+  enum Direction {
+    UP
+    DOWN
+    LEFT
+    RIGHT
+    - int dx
+    - int dy
+    + int getDx()
+    + int getDy()
+    + Direction opposite()
+  }
+
+  enum Difficulty {
+    EASY
+    MEDIUM
+    HARD
+    - String difficulty
+    + String getDifficulty()
+  }
+
+  enum GameModeType {
+    QUIZ
+    WORD
+    - String name
+    + String getName()
+  }
+}
+
+package model {
+  class Question {
+    + String type
+    + String difficulty
+    + String category
+    + String question
+    + String correct_answer
+    + List<String> incorrect_answers
+    + void decode()
+    + List<String> getAllAnswers()
+    + boolean isCorrect(String answer)
+  }
+
+  enum Category {
+    ALL_CATEGORIES
+    GENERAL_KNOWLEDGE
+    ...
+    - String name
+    - int id
+    + String getName()
+    + int getId()
+  }
+
+  class User <<record>> {
+    + int id
+    + String username
+    + String passwordHash
+    + boolean isTeacher
+  }
+
+  class HighScore <<record>> {
+    + String username
+    + int score
+    + GameModeType mode
+    + LocalDateTime date
+  }
+
+  class AuthResult <<record>> {
+    + AuthStatus status
+    + User user
+    + boolean isSuccess()
+    + String getMessage()
+  }
+
+  enum AuthStatus {
+    SUCCESS
+    EMPTY_FIELDS
+    INVALID_CREDENTIALS
+    INVALID_USERNAME
+    USERNAME_TAKEN
+    PASSWORD_TOO_SHORT
+    PASSWORD_TOO_LONG
+    PASSWORDS_DO_NOT_MATCH
+    DATABASE_ERROR
+    - String message
+    + String getMessage()
+  }
+}
+
+package service {
+  class UserService {
+    + {static} int MIN_USERNAME_LENGTH
+    + {static} int MAX_USERNAME_LENGTH
+    + {static} int MIN_PASSWORD_LENGTH
+    + {static} int MAX_PASSWORD_LENGTH
+    - UserRepository userRepository
+    - HashMap<String, User> users
+    - User currentUser
+    + UserService(UserRepository userRepository)
+    + AuthResult login(String username, String password)
+    + AuthResult register(String username, String password, String repeatPassword, boolean isTeacher)
+    + AuthStatus validateRegistration(String username, String password, String repeatPassword)
+    + void logout()
+    + User getCurrentUser()
+    + boolean isLoggedIn()
+  }
+
+  class HighScoreService {
+    + {static} int LEADERBOARD_SIZE
+    - HighScoreRepository highScoreRepository
+    - UserService userService
+    + HighScoreService(HighScoreRepository highScoreRepository, UserService userService)
+    + boolean saveScore(int score, GameModeType mode)
+    + ArrayList<HighScore> getLeaderboard(GameModeType mode)
+    + int getHighScore(GameModeType mode)
+  }
+
+  class TriviaService {
+    - {static} String BASE_URL
+    - {static} String TOKEN_URL
+    - {static} long RATE_LIMIT_MS
+    - HttpService http
+    - List<Question> questions
+    - String sessionToken
+    - AtomicBoolean fetching
+    - long lastQuestionRequestAt
+    + TriviaService(HttpService http)
+    + void requestToken()
+    + void resetToken()
+    + List<Question> fetchQuestions(int amount, String difficulty, int categoryId)
+    - void waitForRateLimit()
+    - void checkResponseCode(int code)
+  }
+
+  class WordService {
+    - {static} String BASE_URL
+    - HttpService http
+    + WordService(HttpService http)
+    + List<String> getWords(int amount, String difficulty)
+    + String getRandomWord(String difficulty)
+    + String getRandomWord()
+  }
+
+  class HttpService {
+    - HttpClient client
+    - Gson gson
+    + String get(String url)
+    + JsonObject getJson(String url)
+    + Gson getGson()
+  }
+}
+
+package repositories {
+  abstract class Repository {
+    # SQLConnection sqlConnection
+    + Repository(SQLConnection sqlConnection)
+    # {abstract} void createTableBlocking()
+  }
+
+  class UserRepository {
+    + UserRepository(SQLConnection sqlConnection)
+    # void createTableBlocking()
+    + HashMap<String, User> loadAllBlocking()
+    + User createBlocking(String username, String passwordHash, boolean isTeacher)
+  }
+
+  class HighScoreRepository {
+    + HighScoreRepository(SQLConnection sqlConnection)
+    # void createTableBlocking()
+    + void saveBlocking(int userId, int score, GameModeType mode)
+    + ArrayList<HighScore> getTopBlocking(GameModeType mode, int limit)
+    + ArrayList<HighScore> getForUserBlocking(int userId, GameModeType mode, int limit)
+    + int getBestScoreBlocking(int userId, GameModeType mode)
+  }
+}
+
+package util {
+  class SQLConnection {
+    - String username
+    - String password
+    - String url
+    - HikariConfig config
+    - HikariDataSource ds
+    + SQLConnection(String username, String password, String host, int port, String database, int poolSize)
+    + Connection getConnection()
+    + void disable()
+    + void execute(String sqlString, Object... args)
+    + int insert(String sqlString, Object... args)
+    + void query(String sqlString, RowCallbackHandler rowCallbackHandler, Object... args)
+  }
+
+  interface RowCallbackHandler {
+    + void processRow(ResultSet rs)
+  }
+}
+
+
+' ---------- Arv (is-a) ----------
+View <|-- StartMenuView : is-a
+View <|-- LogInView : is-a
+View <|-- RegisterUserView : is-a
+View <|-- GameModeView : is-a
+View <|--- QuestionSelectorView : is-a
+View <|--- QuestionView : is-a
+View <|--- GameOverView : is-a
+View <|-- HighScoreView : is-a
+View <|-- QuestionManagementView : is-a
+
+GameMode <|-- QuizMode : is-a
+Item <|-- Fruit : is-a
+
+Repository <|-- UserRepository : is-a
+Repository <|-- HighScoreRepository : is-a
+
+
+' ---------- Main ----------
+Main -[norank]-> "1" SQLConnection : has-a
+Main -[norank]-> "1" UserRepository : has-a
+Main -[norank]-> "1" HighScoreRepository : has-a
+Main -[norank]-> "1" UserService : has-a
+Main -[norank]-> "1" HighScoreService : has-a
+Main -[norank]-> "1" HttpService : has-a
+Main -[norank]-> "1" TriviaService : has-a
+Main --> "1" SceneManager : has-a
+
+' ---------- GUI ----------
+SceneManager --> "1" StartMenuView : has-a
+SceneManager --> "1" LogInView : has-a
+SceneManager --> "1" RegisterUserView : has-a
+SceneManager --> "1" GameModeView : has-a
+SceneManager --> "1" QuestionSelectorView : has-a
+SceneManager --> "1" HighScoreView : has-a
+SceneManager --> "1" QuestionManagementView : has-a
+SceneManager --> "1" UserService : has-a
+SceneManager --> "1" TriviaService : has-a
+SceneManager --> "1" HighScoreService : has-a
+
+StartMenuView --> "1" UserService : has-a
+LogInView --> "1" UserService : has-a
+RegisterUserView --> "1" UserService : has-a
+
+GameModeView --> "1" TriviaService : has-a
+GameModeView --> "1" HighScoreService : has-a
+GameModeView --> "1" QuestionSelectorView : has-a
+
+QuestionSelectorView --> "1" TriviaService : has-a
+
+GameView --> "1" GameMode : has-a
+GameView --> "1" SnakeRenderer : has-a
+GameView --> "1" HighScoreService : has-a
+GameView --> "1" QuestionSelectorView : has-a
+
+QuestionView --> "1" QuizMode : has-a
+GameOverView --> "1" HighScoreService : has-a
+HighScoreView --> "1" HighScoreService : has-a
+
+' ---------- Logic ----------
+GameMode --> "1" Board : has-a
+GameMode --> "1" Snake : has-a
+QuizMode --> "*" Question : has-a
+
+Board --> "*" Item : has-a
+Item --> "1" Cell : has-a
+Snake --> "1..*" Cell : has-a
+Snake --> "1" Direction : has-a
+
+' ---------- Services ----------
+UserService ---> "1" UserRepository : has-a
+UserService --> "*" User : has-a
+AuthResult --> "1" AuthStatus : has-a
+AuthResult --> "0..1" User : has-a
+
+HighScoreService ---> "1" HighScoreRepository : has-a
+HighScoreService --> "1" UserService : has-a
+HighScore --> "1" GameModeType : has-a
+
+TriviaService --> "1" HttpService : has-a
+TriviaService --> "*" Question : has-a
+WordService --> "1" HttpService : has-a
+
+' ---------- Repositories ----------
+Repository --> "1" SQLConnection : has-a
+
+@enduml
