@@ -122,7 +122,6 @@ public class LogInView extends View {
             if (!result.isSuccess()){
                 loginStatus.show(window);
             } else {
-                loginStatus.show(window);
                 onBack.run();
             }
         });

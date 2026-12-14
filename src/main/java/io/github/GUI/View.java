@@ -18,8 +18,8 @@ public abstract class View {
     public static final String BACKGROUND_PICTURE_LIBRARY = "src/main/resources/UIResources/library no snake.png";
     public static final String BACKGROUND_WITH_SNAKE = "src/main/resources/UIResources/LIBWITHSNAKE.png";
     public static final String TITLE_IMAGE = "src/main/resources/UIResources/title.png";
-    public static final int SCENE_WIDTH = 1480;
-    public static final int SCENE_HEIGHT = 900;
+    public static final int SCENE_WIDTH = 1638;
+    public static final int SCENE_HEIGHT = 921;
     public static final int GRID_HGAP = 10;
     public static final int GRID_VGAP = 10;
     public static final Background BACKGROUND = createBackground(BACKGROUND_WITH_SNAKE);
