@@ -1,11 +1,7 @@
 package io.github.GUI;
 
-import io.github.logic.Item;
-import io.github.logic.Fruit;
-import io.github.logic.Direction;
-import io.github.logic.GameMode;
-import io.github.logic.QuizMode;
-import io.github.logic.SnakeRenderer;
+import io.github.logic.*;
+import io.github.model.HighScore;
 import io.github.service.HighScoreService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
@@ -57,7 +53,8 @@ public class GameView extends Canvas {
         this.onRetry = onRetry;
         this.window = window;
         this.highScoreService = highScoreService;
-        currentHighScore = highScoreService.getHighScore(gameMode.getType()).score();
+        currentHighScore = highScoreService.getHighScore(gameMode.getType())
+                .orElse(new HighScore("", 0, GameModeType.QUIZ, null)).score();
 
         setFocusTraversable(true);
         setOnKeyPressed(event -> {
