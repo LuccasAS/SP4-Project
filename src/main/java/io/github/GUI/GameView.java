@@ -1,7 +1,6 @@
 package io.github.GUI;
 
 import io.github.logic.*;
-import io.github.model.HighScore;
 import io.github.service.HighScoreService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
@@ -55,8 +54,8 @@ public class GameView extends Canvas {
         this.window = window;
         this.highScoreService = highScoreService;
         this.questionSelectorView = questionSelectorView;
-        currentHighScore = highScoreService.getHighScore(gameMode.getType())
-                .orElse(new HighScore("", 0, GameModeType.QUIZ, null)).score();
+        currentHighScore = highScoreService.getHighScore(gameMode.getType());
+
 
         setFocusTraversable(true);
         setOnKeyPressed(event -> {
