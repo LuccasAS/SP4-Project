@@ -6,8 +6,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+
 public class QuizMode extends GameMode {
-    private final List<Question> questions;
+    private List<Question> questions;
     private int nextQuestionIndex = 0;
     private Question pendingQuestion;
 
@@ -17,10 +18,9 @@ public class QuizMode extends GameMode {
         if (questions == null || questions.isEmpty()) {
             throw new IllegalArgumentException("QuizMode kræver mindst ét spørgsmål");
         }
-        this.questions = new ArrayList<>(questions);
-        Collections.shuffle(this.questions);
-        spawnItems();
+        setQuestions(questions);
     }
+
 
     // Som et normalt skridt, men slangen står stille, mens spilleren skal svare på et spørgsmål
     @Override
@@ -36,10 +36,14 @@ public class QuizMode extends GameMode {
     }
 
     // Fortæller om spillet venter på, at spilleren svarer
-    public boolean isWaitingForAnswer() { return pendingQuestion != null; }
+    public boolean isWaitingForAnswer() {
+        return pendingQuestion != null;
+    }
 
     // Giver det spørgsmål, spilleren skal svare på lige nu (null hvis der ikke er noget)
-    public Question getPendingQuestion() { return pendingQuestion; }
+    public Question getPendingQuestion() {
+        return pendingQuestion;
+    }
 
     public void answer(String answer) { //Behandler spillerens svar
         if (pendingQuestion == null) return;
@@ -51,8 +55,22 @@ public class QuizMode extends GameMode {
         } else {
             snake.shrink();
         }
+        questions.remove(pendingQuestion);
+
         pendingQuestion = null;
         if (!gameOver) spawnItems();
+    }
+
+    @Override
+    public void setQuestions(List<Question> questions) {
+        this.questions = new ArrayList<>(questions);
+        Collections.shuffle(this.questions);
+        spawnItems();
+    }
+
+    @Override
+    public boolean isQuestionsEmpty() {
+        return questions.isEmpty();
     }
 
     // Lægger en ny frugt på et tilfældigt ledigt felt. Er der ingen ledige felter, er spillet slut
@@ -67,5 +85,7 @@ public class QuizMode extends GameMode {
     }
 
     @Override
-    public GameModeType getType() { return GameModeType.QUIZ; }
+    public GameModeType getType() {
+        return GameModeType.QUIZ;
+    }
 }

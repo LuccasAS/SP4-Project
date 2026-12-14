@@ -3,6 +3,7 @@ package io.github.GUI;
 import io.github.logic.*;
 import io.github.model.HighScore;
 import io.github.service.HighScoreService;
+import io.github.service.TriviaService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.geometry.VPos;
@@ -38,12 +39,13 @@ public class GameView extends Canvas {
     private final Runnable onRetry;
     private final Stage window;
     private final HighScoreService highScoreService;
+    private final TriviaService triviaService;
     private final int currentHighScore;
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
     private long lastTick = 0;
 
-    public GameView(GameMode gameMode, Runnable onBack, Runnable onRetry, Stage window, HighScoreService highScoreService) {
+    public GameView(GameMode gameMode, Runnable onBack, Runnable onRetry, Stage window, HighScoreService highScoreService, TriviaService triviaService) {
         super(gameMode.getBoard().getWidth() * cellSizeFor(gameMode),
                 gameMode.getBoard().getHeight() * cellSizeFor(gameMode) + HUD_HEIGHT);
         this.gameMode = gameMode;
@@ -53,6 +55,7 @@ public class GameView extends Canvas {
         this.onRetry = onRetry;
         this.window = window;
         this.highScoreService = highScoreService;
+        this.triviaService = triviaService;
         currentHighScore = highScoreService.getHighScore(gameMode.getType())
                 .orElse(new HighScore("", 0, GameModeType.QUIZ, null)).score();
 
@@ -90,7 +93,15 @@ public class GameView extends Canvas {
                 stop();
                 if (gameMode instanceof QuizMode quiz && quiz.isWaitingForAnswer()) {
                     // dialoger må ikke vises midt i en animation, så det sker lige efter
-                    Platform.runLater(() -> askQuestion(quiz));
+                    Platform.runLater(() -> {
+                        askQuestion(quiz);
+
+                        if (gameMode.isQuestionsEmpty()) {
+                            QuestionSelectorView questionSelectorView = new QuestionSelectorView(triviaService);
+                            questionSelectorView.questionSelectorView(window,gameMode);
+                        }
+                    });
+
                 }
             }
         }

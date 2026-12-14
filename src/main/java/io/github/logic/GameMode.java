@@ -1,5 +1,9 @@
 package io.github.logic;
 
+import io.github.model.Question;
+
+import java.util.List;
+
 public abstract class GameMode {
     protected final Board board;
     protected final Snake snake;
@@ -42,6 +46,10 @@ public abstract class GameMode {
 
     // Fortæller hvilken gamemode det er (fx QUIZ)
     public abstract GameModeType getType();
+
+    public abstract void setQuestions(List<Question> questions);
+
+    public abstract boolean isQuestionsEmpty();
 
     public boolean isGameOver() { return gameOver; }
 
