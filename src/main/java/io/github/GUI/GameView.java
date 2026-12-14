@@ -6,17 +6,12 @@ import io.github.logic.Direction;
 import io.github.logic.GameMode;
 import io.github.logic.QuizMode;
 import io.github.logic.SnakeRenderer;
-import io.github.model.Question;
 import io.github.service.HighScoreService;
-import io.github.service.TriviaService;
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.geometry.VPos;
-import javafx.scene.Group;
-import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -24,17 +19,21 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
-
 public class GameView extends Canvas {
     private final int cellSize;                             // beregnes så brættet passer i vinduet
     private static final int HUD_HEIGHT = 50;                // højden på bjælken i toppen
     private static final long TICK_NANOS = 150_000_000L;     // 150 ms pr. skridt
 
-    // Farver som i Google Snake
-    private static final Color LIGHT_GREEN = Color.web("#AAD751");
-    private static final Color DARK_GREEN  = Color.web("#A2D149");
-    private static final Color HUD_COLOR_GREEN   = Color.web("#4A752C");
+    private static final Color[] BG_COLORS = {
+            Color.web("#FFE3D3"),
+            Color.web("#FFF3E2"),
+            Color.web("#FFD2BD"),
+            Color.web("#FCE0DA"),
+            Color.web("#FFE9C7"),
+    };
+    private static final Color GRID_LINE_COLOR = Color.WHITE;
+    private static final double GRID_LINE_WIDTH = 4;   //Tykkelsen på stregerne mellem felterne
+    private static final Color HUD_COLOR = Color.web("#E8743B");
 
     private final GameMode gameMode;
     private final GraphicsContext gc = getGraphicsContext2D();
@@ -122,7 +121,6 @@ public class GameView extends Canvas {
         if (!quiz.isGameOver()) start();
     }
 
-    // ---------- tegning ----------
 
     private void draw(double progress) {
         gc.save();
@@ -146,22 +144,28 @@ public class GameView extends Canvas {
         drawHud();
     }
 
-    //Skakbrætmønster i grid
     private void drawBackground() {
+        int n = BG_COLORS.length;
         int width = gameMode.getBoard().getWidth();
         int height = gameMode.getBoard().getHeight();
 
+        // Hvid bund, som bliver til stregerne mellem felterne
+        gc.setFill(GRID_LINE_COLOR);
+        gc.fillRect(0, 0, width * cellSize, height * cellSize);
+
+        double gap = GRID_LINE_WIDTH / 2;   // halv streg på hver side af feltet
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                gc.setFill((x + y) % 2 == 0 ? LIGHT_GREEN : DARK_GREEN);
-                gc.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                // (x + 2*y) sørger for at naboer (vandret og lodret) aldrig har samme farve
+                gc.setFill(BG_COLORS[(x + 2 * y) % n]);
+                gc.fillRect(x * cellSize + gap, y * cellSize + gap,
+                        cellSize - GRID_LINE_WIDTH, cellSize - GRID_LINE_WIDTH);
             }
         }
     }
 
-    //Øverste bjælke
     private void drawHud() {
-        gc.setFill(HUD_COLOR_GREEN);
+        gc.setFill(HUD_COLOR);
         gc.fillRect(0, 0, getWidth(), HUD_HEIGHT);
 
         double iconSize = 36; //Størrelse af ikonet i venstre hjørne
@@ -173,6 +177,12 @@ public class GameView extends Canvas {
         gc.setTextBaseline(VPos.CENTER);
         gc.setTextAlign(TextAlignment.LEFT);
         gc.fillText(String.valueOf(gameMode.getScore()), 10 + iconSize + 8, HUD_HEIGHT / 2.0);
+
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        gc.setTextAlign(TextAlignment.RIGHT);
+        gc.fillText("Highscore: " + highScoreService.getHighScore(gameMode.getType()),
+                getWidth() - 12, HUD_HEIGHT / 2.0);
+        gc.setTextAlign(TextAlignment.LEFT);
 
         if (gameMode.isGameOver()) {
             highScoreService.saveScore(gameMode.getScore(), gameMode.getType());
