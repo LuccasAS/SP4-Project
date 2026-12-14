@@ -112,7 +112,7 @@ public class RegisterUserView extends View{
             String repeatPassword = getRepeatPasswordField().getText();
             boolean isATeacher = getIsTeacherBox().isSelected();
 
-            AuthResult result = userService.register(username, password, repeatPassword);
+            AuthResult result = userService.register(username, password, repeatPassword, isATeacher);
             showMessage = new Label(result.getMessage());
             showMessage.setFont(textFont);
             showMessage.setTextFill(TEXT_COLOR);

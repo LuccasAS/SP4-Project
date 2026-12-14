@@ -42,6 +42,7 @@ public class GameView extends Canvas {
     private final Runnable onRetry;
     private final Stage window;
     private final HighScoreService highScoreService;
+    private final int currentHighScore;
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
 
     private long lastTick = 0;
@@ -56,6 +57,7 @@ public class GameView extends Canvas {
         this.onRetry = onRetry;
         this.window = window;
         this.highScoreService = highScoreService;
+        currentHighScore = highScoreService.getTopScore(gameMode.getType()).score();
 
         setFocusTraversable(true);
         setOnKeyPressed(event -> {
@@ -180,7 +182,7 @@ public class GameView extends Canvas {
 
         gc.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         gc.setTextAlign(TextAlignment.RIGHT);
-        gc.fillText("Highscore: " + highScoreService.getHighScore(gameMode.getType()),
+        gc.fillText("Highscore: " + currentHighScore,
                 getWidth() - 12, HUD_HEIGHT / 2.0);
         gc.setTextAlign(TextAlignment.LEFT);
 
