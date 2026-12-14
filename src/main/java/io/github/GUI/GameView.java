@@ -176,7 +176,7 @@ public class GameView extends Canvas {
 
         if (gameMode.isGameOver()) {
             highScoreService.saveScore(gameMode.getScore(), gameMode.getType());
-            GameOverView gameOverView = new GameOverView(onBack, onRetry);
+            GameOverView gameOverView = new GameOverView(onBack, onRetry, highScoreService);
             gameOverView.gameOverMenu(window);
         }
     }

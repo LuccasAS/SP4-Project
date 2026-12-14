@@ -16,16 +16,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class QuestionView extends View{
-    //TODO: questionView is displayed when snake eats fruit
-
     private static final double BUTTON_HEIGHT = 80;
     private static final double BUTTON_WIDTH = 165;
+    private static final int ANSWER_WIDTH = 15;
 
     private List<Button> answerButtons;
     private final Font titleFont = loadCustomFont(24);
-    private final Font textFont = loadCustomFont(16);
+    private final Font textFont = loadCustomFont(14);
 
-    private QuizMode quiz;
+    private final QuizMode quiz;
 
     public QuestionView(QuizMode quiz) {
         this.quiz = quiz;
@@ -44,9 +43,11 @@ public class QuestionView extends View{
 
         Label categoryText = new Label(question.category);
         categoryText.setFont(textFont);
+        categoryText.setTextFill(TEXT_COLOR);
 
         Label questionText = new Label(question.question);
         questionText.setFont(titleFont);
+        categoryText.setTextFill(TEXT_COLOR);
 
         answerButtons = createButtons(question.getAllAnswers(), window);
 
@@ -56,7 +57,7 @@ public class QuestionView extends View{
             layout.getChildren().add(b);
         }
         layout.setAlignment(Pos.CENTER);
-        layout.setBackground(BACKGROUND);
+        layout.setBackground(BACKGROUND_COLOR);
 
         Scene scene = new Scene(layout);
 
@@ -68,8 +69,8 @@ public class QuestionView extends View{
         List<Button> answerButtons = new ArrayList<>();
 
         for (String answer : allAnswers) {
-            Button button = createCustomButton(answer, BUTTON_HEIGHT, BUTTON_WIDTH,
-                    createButtonBackground(BUTTON_PICTURE_GENERAL),
+            Button button = createCustomButton(formatAnswer(answer), BUTTON_HEIGHT, BUTTON_WIDTH,
+                    createBackground(BUTTON_PICTURE_GENERAL),
                     textFont);
             answerButtons.add(button);
             button.setOnAction(e->{
@@ -77,8 +78,20 @@ public class QuestionView extends View{
                 window.close();
             });
         }
-
         return answerButtons;
+    }
+
+    private String formatAnswer(String answer){
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < answer.length(); i++){
+            if (i > 0 && i % QuestionView.ANSWER_WIDTH == 0){
+                result.append(System.lineSeparator());
+            }
+            result.append(answer.charAt(i));
+        }
+
+        return result.toString();
     }
 
 }

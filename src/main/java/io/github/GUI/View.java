@@ -7,19 +7,26 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.scene.text.Font;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 
 public abstract class View {
-    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/button1pressed.png";
-    public static final int SCENE_WIDTH = 1600;
-    public static final int SCENE_HEIGHT = 980;
+    public static final String BUTTON_PICTURE_GENERAL = "src/main/resources/UIResources/newButton.png";
+    public static final String BACKGROUND_PICTURE_LIBRARY = "src/main/resources/UIResources/library no snake.png";
+    public static final String BACKGROUND_WITH_SNAKE = "src/main/resources/UIResources/LIBWITHSNAKE.png";
+    public static final String TITLE_IMAGE = "src/main/resources/UIResources/title.png";
+    public static final int SCENE_WIDTH = 1638;
+    public static final int SCENE_HEIGHT = 921;
     public static final int GRID_HGAP = 10;
     public static final int GRID_VGAP = 10;
-    public static final Background BACKGROUND = new Background(new BackgroundFill(Color.GREENYELLOW, CornerRadii.EMPTY, Insets.EMPTY));
-    public static final Background BUTTONBACKGROUND = createButtonBackground(BUTTON_PICTURE_GENERAL);
+    public static final Background BACKGROUND = createBackground(BACKGROUND_WITH_SNAKE);
+    public static final Background BACKGROUND_NO_SNAKE = createBackground(BACKGROUND_PICTURE_LIBRARY);
+    public static final Background BUTTONBACKGROUND = createBackground(BUTTON_PICTURE_GENERAL);
+    public static final Background BACKGROUND_COLOR = new Background(new BackgroundFill(Color.rgb(94,94,50), CornerRadii.EMPTY, Insets.EMPTY));
+    public static final Paint TEXT_COLOR = Color.rgb(252,223, 186);
 
     //overskrives i alle udvidende klasser
     public Scene createScene(){
@@ -35,7 +42,7 @@ public abstract class View {
         return button;
     }
 
-    public static Background createButtonBackground(String path){
+    public static Background createBackground(String path){
         FileInputStream input = null;
         try {
             input = new FileInputStream(path);
@@ -49,7 +56,8 @@ public abstract class View {
 
         if (input != null) {
             Image i = new Image(input);
-            BackgroundSize size = new BackgroundSize(330, 160, false, false, true, false);
+            BackgroundSize size = new BackgroundSize(330, 160,
+                    false, false, true, false);
             BackgroundImage bgi = new BackgroundImage(i, BackgroundRepeat.NO_REPEAT,
                     BackgroundRepeat.NO_REPEAT,
                     BackgroundPosition.DEFAULT,
@@ -72,7 +80,6 @@ public abstract class View {
             System.out.println(e.getMessage());
         }
         Image i = new Image(input);
-        ImageView iw = new ImageView(i);
-        return iw;
+        return new ImageView(i);
     }
 }

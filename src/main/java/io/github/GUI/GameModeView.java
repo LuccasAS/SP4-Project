@@ -1,6 +1,5 @@
 package io.github.GUI;
 
-import io.github.Launcher;
 import io.github.logic.Difficulty;
 import io.github.logic.GameModeType;
 import io.github.logic.QuizMode;
@@ -9,7 +8,6 @@ import io.github.model.Question;
 import io.github.service.HighScoreService;
 import io.github.service.TriviaService;
 import javafx.geometry.Pos;
-import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -24,21 +22,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameModeView extends View {
-    //TODO: category combobox
-    //TODO: start game with selected settings
     private static final double BUTTON_HEIGHT = 60;
     private static final double BUTTON_WIDTH = 145;
 
-    private Runnable onBack;
-    private TriviaService triviaService;
-    private HighScoreService highScoreService;
+    private final Runnable onBack;
+    private final TriviaService triviaService;
+    private final HighScoreService highScoreService;
 
-    private ComboBox<GameModeType> gameModeSelector = getGameModes();
-    private ComboBox<Difficulty> difficultySelector = getDifficulties();
-    private ComboBox<Category> categorySelector = getCategories();
-    private Scene gameModeScene;
-    private Font titleFont = loadCustomFont(48);
-    private Font textFont = loadCustomFont(18);
+    private final ComboBox<GameModeType> gameModeSelector = getGameModes();
+    private final ComboBox<Difficulty> difficultySelector = getDifficulties();
+    private final ComboBox<Category> categorySelector = getCategories();
+    private final Font titleFont = loadCustomFont(48);
+    private final Font textFont = loadCustomFont(18);
     private Button returnButton;
     private Button startButton;
 
@@ -60,30 +55,38 @@ public class GameModeView extends View {
     public Scene createScene() {
         Label title = new Label("CHOOSE GAMEMODE");
         title.setFont(titleFont);
+        title.setTextFill(TEXT_COLOR);
+
+        ArrayList<Label> labels = new ArrayList<>();
+        labels.add(new Label("Mode"));
+        labels.add(new Label("Difficulty"));
+        labels.add(new Label("Category"));
+
+        for (Label l : labels){
+            l.setFont(textFont);
+            l.setTextFill(TEXT_COLOR);
+        }
 
         returnButton = createCustomButton("Return",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
         startButton = createCustomButton("Start",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, textFont);
 
-        HBox topLayout = new HBox(title);
-        topLayout.setAlignment(Pos.CENTER);
-
-        GridPane mainLayout = new GridPane(10, 10);
+        GridPane mainLayout = new GridPane(GRID_HGAP, GRID_VGAP);
         mainLayout.add(title, 1, 0);
-        mainLayout.add(gameModeSelector, 0, 1);
-        mainLayout.add(difficultySelector, 0, 2);
-        mainLayout.add(categorySelector, 0, 3);
-        mainLayout.add(startButton, 2, 2);
-        mainLayout.add(returnButton, 2, 1);
+        mainLayout.add(labels.get(0), 0, 1);
+        mainLayout.add(labels.get(1), 0,2);
+        mainLayout.add(labels.get(2),0,3);
+        mainLayout.add(gameModeSelector, 1, 1);
+        mainLayout.add(difficultySelector, 1, 2);
+        mainLayout.add(categorySelector, 1, 3);
+        mainLayout.add(startButton, 2, 3);
+        mainLayout.add(returnButton, 2, 0);
 
         mainLayout.setAlignment(Pos.CENTER);
+        mainLayout.setBackground(BACKGROUND_COLOR);
 
-
-        mainLayout.setBackground(BACKGROUND);
-
-        gameModeScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return gameModeScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     private ComboBox<GameModeType> getGameModes() {

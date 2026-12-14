@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 
@@ -21,9 +22,8 @@ public class StartMenuView extends View{
 
     private List<Button> buttons;
     private Button manageQuestionsButton;
-    private final Font titleFont = loadCustomFont(48);
-    private final Font buttonFont = loadCustomFont(32);
-    private Scene mainMenuScene;
+    private final Font buttonFont = loadCustomFont(24);
+    private final Font textFont = loadCustomFont(30);
 
     private final UserService userService;
 
@@ -37,49 +37,40 @@ public class StartMenuView extends View{
 
     @Override
     public Scene createScene() {
-        Label title = new Label(GAME_NAME);
-        title.setFont(titleFont);
+        ImageView title = createImageView(TITLE_IMAGE);
         Label user = new Label("Not Logged In");
+        user.setFont(textFont);
+        user.setTextFill(TEXT_COLOR);
 
         if (userService.isLoggedIn()) {
             user = new Label(userService.getCurrentUser().username());
+            user.setFont(textFont);
+            user.setTextFill(TEXT_COLOR);
         }
 
         buttons = createButtons();
         manageQuestionsButton = createCustomButton("Questions\nManagement",
                 BUTTON_HEIGHT, BUTTON_WIDTH, BUTTONBACKGROUND, buttonFont);
 
-        //buttons layout center
-        VBox centerLayout = new VBox(VBOX_SPACING);
-        centerLayout.getChildren().addAll(buttons);
-        centerLayout.setAlignment(Pos.CENTER);
+        GridPane topLayout = new GridPane(GRID_HGAP, GRID_VGAP);
+        topLayout.add(title, 1,0);
+        topLayout.add(user, 2, 0);
+        if (userService.isLoggedIn() && userService.getCurrentUser().isTeacher()){
+            topLayout.add(manageQuestionsButton, 0, 0);
+        }
+        topLayout.setAlignment(Pos.CENTER);
 
-        //title Layout
-        HBox topLayout = new HBox(title);
-        topLayout.setAlignment(Pos.BOTTOM_CENTER);
+        VBox buttonLayout = new VBox(VBOX_SPACING);
+        buttonLayout.getChildren().addAll(buttons);
+        buttonLayout.setAlignment(Pos.TOP_CENTER);
 
-        //main layout
         BorderPane mainLayout = new BorderPane();
-        mainLayout.setCenter(centerLayout);
         mainLayout.setTop(topLayout);
+        mainLayout.setCenter(buttonLayout);
+
         mainLayout.setBackground(BACKGROUND);
 
-        //right layout (username)
-        VBox rightLayout = new VBox(user);
-        rightLayout.setAlignment(Pos.TOP_CENTER);
-        if (userService.isLoggedIn()){
-            mainLayout.setRight(rightLayout);
-        }
-
-        //left layout (if teacher)
-        VBox leftLayout = new VBox(manageQuestionsButton);
-        leftLayout.setAlignment(Pos.TOP_CENTER);
-        if (userService.isLoggedIn() && userService.getCurrentUser().isTeacher()){
-            mainLayout.setLeft(leftLayout);
-        }
-
-        mainMenuScene = new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
-        return mainMenuScene;
+        return new Scene(mainLayout, SCENE_WIDTH, SCENE_HEIGHT);
     }
 
     private List<Button> createButtons(){
