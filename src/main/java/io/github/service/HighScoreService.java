@@ -6,6 +6,7 @@ import io.github.model.User;
 import io.github.repositories.HighScoreRepository;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
 
 public class HighScoreService {
@@ -34,11 +35,11 @@ public class HighScoreService {
         return highScoreRepository.getTopBlocking(mode, LEADERBOARD_SIZE);
     }
 
-    public HighScore getHighScore(GameModeType mode) {
+    public Optional<HighScore> getHighScore(GameModeType mode) {
         User user = userService.getCurrentUser();
         if (user == null || mode == null) {
-            return null;
+            return Optional.empty();
         }
-        return highScoreRepository.getForUserBlocking(user.id(), mode, 1).getFirst();
+        return Optional.of(highScoreRepository.getForUserBlocking(user.id(), mode, 1).getFirst());
     }
 }
