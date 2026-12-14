@@ -17,8 +17,6 @@ public enum Category {
     HISTORY("History", 23),
     ANIMALS("Animals", 27),
     VEHICLES("Vehicles", 28),
-    ENTERTAINMENT_COMICS("Entertainment: Comics", 29),
-    SCIENCE_GADGETS("Science: Gadgets", 30),
     ENTERTAINMENT_JAPANESE_ANIME_AND_MANGA("Entertainment: Japanese Anime & Manga", 31),
     ENTERTAINMENT_CARTOON_AND_ANIMATIONS("Entertainment: Cartoon & Animations", 32);
 

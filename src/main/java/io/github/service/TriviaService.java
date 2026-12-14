@@ -6,15 +6,22 @@ import io.github.model.Question;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class TriviaService {
 
     private static final String BASE_URL = "https://opentdb.com/api.php?encode=url3986";
     private static final String TOKEN_URL = "https://opentdb.com/api_token.php";
 
+    private static final long RATE_LIMIT_MS = 5000;
+
     private final HttpService http;
     private final List<Question> questions = new ArrayList<>();
     private String sessionToken;
+
+    private final AtomicBoolean fetching = new AtomicBoolean(false);
+
+    private volatile long lastQuestionRequestAt = 0;
 
 
     public TriviaService(HttpService http) {
@@ -51,38 +58,80 @@ public class TriviaService {
         return root.get("response_code").getAsInt();
     }
 
+    private long millisSinceLastRequest() {
+        return System.currentTimeMillis() - lastQuestionRequestAt;
+    }
+
+    private void waitForRateLimit() throws InterruptedException {
+        long wait = RATE_LIMIT_MS - millisSinceLastRequest();
+        if (wait > 0) {
+            Thread.sleep(wait);
+        }
+    }
+
+    private JsonObject getQuestionsJson(int amount, String difficulty, int categoryId) throws Exception {
+        waitForRateLimit();
+        try {
+            return http.getJson(buildQuestionUrl(amount, difficulty, categoryId));
+        } finally {
+            lastQuestionRequestAt = System.currentTimeMillis();
+        }
+    }
+
+    private synchronized List<Question> snapshot() {
+        return new ArrayList<>(questions);
+    }
+
     public List<Question> fetchQuestions(int amount, String difficulty, int categoryId) throws Exception {
-        if (sessionToken == null) {
-            requestToken();
-        }
-        JsonObject root = http.getJson(buildQuestionUrl(amount, difficulty, categoryId));
-        int code = codeOf(root);
-        if (code == 5) {
-            Thread.sleep(5000);
-            root = http.getJson(buildQuestionUrl(amount, difficulty, categoryId));
-            code = codeOf(root);
-        }
-        if (code == 3) {
-            requestToken();
-            root = http.getJson(buildQuestionUrl(amount, difficulty, categoryId));
-            code = codeOf(root);
-        }
-        if (code == 4) {
-            resetToken();
-            root = http.getJson(buildQuestionUrl(amount, difficulty, categoryId));
-            code = codeOf(root);
+        if (!fetching.compareAndSet(false, true)) {
+            return snapshot();
         }
 
-        checkResponseCode(code);
+        try {
+            if (millisSinceLastRequest() < RATE_LIMIT_MS && !questions.isEmpty()) {
+                return snapshot();
+            }
 
-        questions.clear();
-        JsonArray results = root.getAsJsonArray("results");
-        for (int i = 0; i < results.size(); i++) {
-            Question q = http.getGson().fromJson(results.get(i), Question.class);
-            q.decode();
-            questions.add(q);
+            if (sessionToken == null) {
+                requestToken();
+            }
+
+            JsonObject root = getQuestionsJson(amount, difficulty, categoryId);
+            int code = codeOf(root);
+
+            if (code == 5) {
+                root = getQuestionsJson(amount, difficulty, categoryId);
+                code = codeOf(root);
+            }
+            if (code == 3) {
+                requestToken();
+                root = getQuestionsJson(amount, difficulty, categoryId);
+                code = codeOf(root);
+            }
+            if (code == 4) {
+                resetToken();
+                root = getQuestionsJson(amount, difficulty, categoryId);
+                code = codeOf(root);
+            }
+
+            checkResponseCode(code);
+
+            List<Question> fetched = new ArrayList<>();
+            JsonArray results = root.getAsJsonArray("results");
+            for (int i = 0; i < results.size(); i++) {
+                Question q = http.getGson().fromJson(results.get(i), Question.class);
+                q.decode();
+                fetched.add(q);
+            }
+
+            synchronized (this) {
+                questions.clear();
+                questions.addAll(fetched);
+            }
+            return snapshot();
+        } finally {
+            fetching.set(false);
         }
-        return questions;
     }
 
     private void checkResponseCode(int code) {
