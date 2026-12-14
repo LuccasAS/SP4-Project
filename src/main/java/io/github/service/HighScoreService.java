@@ -22,8 +22,7 @@ public class HighScoreService {
 
     public boolean saveScore(int score, GameModeType mode) {
         User user = userService.getCurrentUser();
-        if (user == null) {
-            System.out.println("Not logged in!");
+        if (user == null || score <= 0) {
             return false;
         }
 

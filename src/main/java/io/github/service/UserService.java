@@ -41,7 +41,7 @@ public class UserService {
         return new AuthResult(AuthStatus.SUCCESS, user);
     }
 
-    public AuthResult register(String username, String password, String repeatPassword) {
+    public AuthResult register(String username, String password, String repeatPassword, boolean isTeacher) {
         AuthStatus validation = validateRegistration(username, password, repeatPassword);
         if (validation != AuthStatus.SUCCESS) {
             return new AuthResult(validation, null);
@@ -53,7 +53,7 @@ public class UserService {
         }
 
         String hash = BCrypt.hashpw(password, BCrypt.gensalt());
-        User user = userRepository.createBlocking(trimmedUsername, hash, false);
+        User user = userRepository.createBlocking(trimmedUsername, hash, isTeacher);
         if (user == null) {
             return new AuthResult(AuthStatus.DATABASE_ERROR, null);
         }
