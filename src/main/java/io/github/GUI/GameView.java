@@ -10,7 +10,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 
@@ -28,7 +27,7 @@ public class GameView extends Canvas {
     };
     private static final Color GRID_LINE_COLOR = Color.WHITE;
     private static final double GRID_LINE_WIDTH = 4;   //Tykkelsen på stregerne mellem felterne
-    private static final Color HUD_COLOR = Color.web("#E8743B");
+    private static final Color HUD_COLOR = Color.web("#823737");
 
     private final GameMode gameMode;
     private final GraphicsContext gc = getGraphicsContext2D();
@@ -40,6 +39,9 @@ public class GameView extends Canvas {
     private final QuestionSelectorView questionSelectorView;
     private final int currentHighScore;
     private final Image itemIcon = new Image(getClass().getResourceAsStream("/images/" + SnakeRenderer.itemFile));
+
+    private final Font scoreFont = View.loadCustomFont(24);
+    private final Font highScoreFont = View.loadCustomFont(20);
 
     private long lastTick = 0;
 
@@ -179,13 +181,13 @@ public class GameView extends Canvas {
         double iconY = (HUD_HEIGHT - iconSize) / 2;
         gc.drawImage(itemIcon, 10, iconY, iconSize, iconSize);
 
-        gc.setFill(Color.WHITE);
-        gc.setFont(Font.font("Arial", FontWeight.BOLD, 24));
+        gc.setFill(View.TEXT_COLOR);
+        gc.setFont(scoreFont);
         gc.setTextBaseline(VPos.CENTER);
         gc.setTextAlign(TextAlignment.LEFT);
         gc.fillText(String.valueOf(gameMode.getScore()), 10 + iconSize + 8, HUD_HEIGHT / 2.0);
 
-        gc.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        gc.setFont(highScoreFont);
         gc.setTextAlign(TextAlignment.RIGHT);
         gc.fillText("Highscore: " + currentHighScore,
                 getWidth() - 12, HUD_HEIGHT / 2.0);
