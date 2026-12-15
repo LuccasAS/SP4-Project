@@ -42,6 +42,8 @@ public class SceneManager extends Application {
         Scene scene = startMenuView.createScene();
         window.setScene(scene);
         window.setTitle(GAME_NAME);
+        // Størrelsen udregnes ud fra skærmen ved start, så vinduet må ikke kunne ændres bagefter
+        window.setResizable(false);
 
         logInView = new LogInView(userService,
                 () -> startMenu(window), () -> registerUserView.registerUserMenu(window));

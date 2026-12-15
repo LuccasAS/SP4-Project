@@ -116,7 +116,10 @@ public class GameModeView extends View {
             throw new RuntimeException(e);
         }
         GameView view = new GameView(new QuizMode(30, 15, questions), onBack, () -> gameModeMenu(window), window, highScoreService, questionSelectorView);
-        Scene scene = new Scene(new StackPane(view), SCENE_WIDTH, SCENE_HEIGHT);
+        StackPane gameLayout = new StackPane(view);
+        // Farven fylder den kant der er tilbage rundt om brættet, så der ikke er et tomt hul
+        gameLayout.setBackground(BACKGROUND_COLOR);
+        Scene scene = new Scene(gameLayout, SCENE_WIDTH, SCENE_HEIGHT);
         window.setTitle(SceneManager.GAME_NAME);
         window.setScene(scene);
         window.show();
